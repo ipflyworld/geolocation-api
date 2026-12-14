@@ -1,172 +1,154 @@
-<div align="center">
+# IPFly · IP geolocation API for SaaS and web applications
 
-# 🌍 IPFly.World API
+[IPFly](https://ipfly.world/) converts IPv4 and IPv6 addresses into location and network data. Use a single lookup to suggest a country or time zone at signup. Use one bulk request to enrich up to **100 unique addresses** for a traffic report.
 
-**Fast, accurate IP to geolocation & threat intelligence — one HTTP GET away.**
+[Get an API key](https://ipfly.world/billing/) · [API reference](https://ipfly.world/documentation) · [Try a lookup](https://ipfly.world/documentation#try-it-live) · [Plans](https://ipfly.world/pricing) · [Status](https://ipfly.world/status)
 
-[![Website](https://img.shields.io/badge/website-ipfly.world-2ea44f?style=for-the-badge)](https://ipfly.world)
-[![Free tier](https://img.shields.io/badge/free_tier-1%2C000_req%2Fday-blue?style=for-the-badge)](https://ipfly.world)
-[![Format](https://img.shields.io/badge/response-JSON-orange?style=for-the-badge)](#response-fields)
-[![IPv4 + IPv6](https://img.shields.io/badge/IPv4-%2B_IPv6-8250df?style=for-the-badge)](#-ipv6)
+[Bulk lookup](#bulk-ip-lookup) · [Field selection](#shape-the-json-response) · [Response fields](#response-fields) · [Errors](#handling-errors-and-quotas)
 
-Free Usage · No OAuth handshake · No request signing — just a token and, optionally, an IP.
+## Choose your integration
 
-[Quick Start](#-quick-start) · [Authentication](#-authentication) · [Parameters](#-parameters) · [Response Fields](#response-fields) · [Errors](#-errors) · [Best Practices](#-best-practices) · [Code Examples](#-code-examples) · [SDKs](#-official-sdks)
+| Language | Get started | Example |
+| --- | --- | --- |
+| [JavaScript / Node.js](https://github.com/ipflyworld/geolocation-javascript) | `npm install ipfly` | Suggest a signup country in a Node.js backend |
+| [Python](https://github.com/ipflyworld/geolocation-python) | `python -m pip install ipfly` | Count unique addresses by country from an export |
+| [PHP](https://github.com/ipflyworld/geolocation-php) | `composer require ipfly/ipfly` | Suggest a supported currency at checkout |
+| [Ruby](https://github.com/ipflyworld/geolocation-ruby) | [Download ipfly_sdk.rb](https://ipfly.world/libs/ruby-sdk/ipfly_sdk.rb) | Set a time zone default for Rails users |
+| [C# / .NET](https://github.com/ipflyworld/geolocation-dotnet) | [Download IPFlyClient.cs](https://ipfly.world/libs/dotnet-sdk/IPFlyClient.cs) | Cancel an async lookup when a request ends |
 
-</div>
+The SDKs handle caching, retries and concurrent lookups. For a single HTTP request across many IPs, start with [bulk POST](#bulk-ip-lookup). Each SDK repository includes a runnable REST example alongside its client.
 
----
+## IP to location in one request
 
-## ✨ What you get
-
-| | |
-|---|---|
-| 📍 **Location** | Country, state/province, city, ZIP, latitude/longitude |
-| 🕒 **Timezone** | IANA zone, UTC offsets, DST state, current local time |
-| 💱 **Locale** | Currency, calling code, TLD, languages, EU membership |
-| 🏢 **Network** | ASN, route (CIDR), organization, ISP/hosting/business/education type |
-| 🛡️ **Security** | VPN, proxy, Tor, iCloud Relay, datacenter, attacker/abuser/threat flags, blocklists, reputation scores |
-
-> 🔒 **Security & ASN/Company fields** are plan-dependent, starting from the **Pro Monthly** plan. See [pricing](https://ipfly.world).
-
----
-
-## 🚀 Quick Start
-
-Every lookup is a single HTTP `GET`:
-
-```http
-GET https://ipfly.world/api?token=YOUR_TOKEN&ip=8.8.8.8&include=security
-```
+Set `IPFLY_TOKEN` in your server environment. Keep it out of client bundles, version control, analytics and access logs. IPFly authenticates via the `token` query parameter, so redact request URLs in HTTP tracing too.
 
 ```bash
-curl "https://ipfly.world/api?token=YOUR_TOKEN&ip=8.8.8.8&include=security"
+curl -fsS --max-time 10 --get 'https://ipfly.world/api' \
+  --data-urlencode "token=$IPFLY_TOKEN" \
+  --data-urlencode 'ip=8.8.8.8' \
+  --data-urlencode 'fields=country_code2,country_name,currency.code'
 ```
 
-<details>
-<summary><b>📦 Example response for <code>8.8.8.8</code></b></summary>
+Example response for a country picker and currency suggestion
 
 ```json
 {
-  "ip": "8.8.8.8",
-  "hostname": "dns.google",
   "country_code2": "US",
-  "country_code3": "USA",
   "country_name": "United States",
-  "country_capital": "Washington",
-  "state_prov": "California",
-  "city": "Mountain View",
-  "zipcode": "94043",
-  "latitude": "37.4056",
-  "longitude": "-122.0775",
-  "is_eu": false,
-  "country_emoji": "🇺🇸",
-  "calling_code": "+1",
-  "country_tld": ".us",
-  "languages": "en",
-  "currency": { "code": "USD", "name": "Dollar", "symbol": "$" },
-  "time_zone": {
-    "name": "America/New_York",
-    "offset": -4,
-    "offset_with_dst": -3,
-    "current_time": "2026-08-21 03:12:46.964685-0400",
-    "current_time_unix": 1787296366.9647,
-    "current_tz_abbreviation": "EDT",
-    "current_tz_full_name": "America/New_York",
-    "is_dst": true
-  },
-  "asn": {
-    "asn": "AS15169",
-    "name": "Google LLC",
-    "domain": "google.com",
-    "route": "8.8.8.0/24",
-    "type": "hosting"
-  },
-  "company": { "name": "AS15169 Google LLC", "domain": "google.com", "type": "isp" },
-  "security": {
-    "is_tor": false,
-    "is_vpn": false,
-    "is_icloud_relay": false,
-    "is_proxy": false,
-    "is_datacenter": true,
-    "is_anonymous": false,
-    "is_known_attacker": false,
-    "is_known_abuser": false,
-    "is_threat": false,
-    "is_bogon": false,
-    "blocklists": [],
-    "scores": { "vpn_score": 100, "proxy_score": 1, "threat_score": 100, "trust_score": 33 }
-  }
+  "currency": { "code": "USD" }
+}
+```
+
+- **Visitor lookup** — pass the public IP from your server's trusted connection information. Only use forwarded headers when a trusted proxy sets them.
+- **Server lookup** — omit `ip` to locate the caller's outbound IP. A request from your backend usually returns your hosting provider's location.
+- **IPv6 test** — try `2001:4860:4860::8888`. Test for the fields you consume. Anycast, VPNs and mobile networks can change the apparent location.
+
+## Bulk IP lookup
+
+For a nightly SaaS usage report, deduplicate addresses first. Send a JSON object containing `ips` and keep the filters in the URL. This request returns a list for importing into a table.
+
+```bash
+curl -fsS --max-time 30 \
+  --url-query "token=$IPFLY_TOKEN" \
+  'https://ipfly.world/api?bulk=true&format=array&fields=ip,country_code2&meta=true' \
+  -H 'Content-Type: application/json' \
+  --data '{"ips":["8.8.8.8","2001:4860:4860::8888","8.8.8.8"]}'
+```
+
+This example uses curl 7.87+ for `--url-query`. For a short list you can also use GET with `bulk=true&ips=8.8.8.8,1.1.1.1` alongside your token.
+
+| Response key | How to use it |
+| --- | --- |
+| `requested` | Number of addresses after deduplication. The example requests two unique IPs. |
+| `successful` | Count of successful lookups charged to your quota. One HTTP call can consume multiple lookups. |
+| `matched` | Number of entries left in `results`. A filter can reduce this without reducing usage. |
+| `results` | Defaults to a map keyed by IP. With `format=array` each row carries its own `ip`. Check for an individual `error` even after HTTP 200. |
+| `plan` and `_meta` | Read the plan and, with `meta=true`, inspect the applied filters, groups and timestamp. |
+
+IPFly checks the remaining allowance against the batch before processing it. Split larger jobs into chunks of at most 100 distinct IPs. Track the `X-RateLimit-Daily-Used` and `X-RateLimit-Monthly-Used` response headers. These counters report usage so far. Read `X-User-Plan` for the current plan.
+
+<details>
+<summary>Inspect an example bulk result after deduplication</summary>
+
+The first IP appeared twice. This illustrative response shows the two distinct addresses and omits the optional metadata for brevity. Region and plan values may differ.
+
+```json
+{
+  "plan": "free",
+  "requested": 2,
+  "successful": 2,
+  "matched": 2,
+  "results": [
+    { "ip": "8.8.8.8", "country_code2": "US" },
+    { "ip": "2001:4860:4860::8888", "country_code2": "US" }
+  ]
 }
 ```
 
 </details>
 
-> 💡 Don't have a token yet? [Create a free account](https://ipfly.world) — the free tier includes **1,000 requests/day**.
+### Filtering a report
 
----
+To keep US results, add `match=country_code2:US`. Multiple comma-separated rules must all match. Keep each matching field in the selected output. For example, `fields=ip,country_code2,asn.type&match=country_code2:US,asn.type:hosting` needs ASN access. Run an unfiltered batch if you need to inspect every failure.
 
-## 🔑 Authentication
+## Shape the JSON response
 
-All requests require your API token as a `token` query parameter.
+| Parameter | Example | Effect |
+| --- | --- | --- |
+| `fields` | `country_code2,time_zone.name` | Select keys, groups or nested paths. Nested objects retain their structure. |
+| `exclude` | `hostname,zipcode` | Drop these keys. |
+| `mask` | `latitude,longitude` | Keep the keys and replace their values with `null`. |
+| `flat=true` | `fields=currency.code&flat=true` | Read the literal key `data["currency.code"]` instead of `data.currency.code`. |
+| `compact=true` | `fields=city&compact=true` | Remove JSON formatting whitespace. |
+| `meta=true` | `fields=city&meta=true` | Add request metadata at the response root. |
+| `include=security` | `include=security&fields=security.is_vpn` | Request optional security data on an eligible plan. Selecting the field alone does not activate it. |
 
-```http
-# Detect the caller's own IP
-GET https://ipfly.world/api?token=YOUR_TOKEN
+These options work for single and bulk lookups. Unknown fields can be ignored, and an entirely unmatched selection can return the original payload. Build an explicit allowlist before forwarding data to a browser. In bulk output the IP can also appear as a map key or row identifier.
 
-# Look up a specific IP
-GET https://ipfly.world/api?token=YOUR_TOKEN&ip=IP_ADDRESS
+[Response filtering](https://ipfly.world/documentation#response-filtering) · [Bulk filtering](https://ipfly.world/documentation#bulk-filtering) · [Response metadata](https://ipfly.world/documentation#response-meta)
+
+## GeoIP decisions in a SaaS product
+
+| Product task | Useful data | Fallback |
+| --- | --- | --- |
+| Schedule onboarding emails | `time_zone.name` | Start with the workspace time zone. Store the user's choice so daylight saving changes follow local rules. |
+| Localize checkout | `country_code2` and `currency.code` | Suggest only supported currencies. Keep the customer's selection and confirm the billing country separately. |
+| Measure adoption by market | `country_code2` and `city` | Group missing data under “Unknown”. Count events separately from distinct IPs. Many people can share a public IP. |
+| Investigate sign-in changes | `asn.name`, `company.domain` and `security.is_proxy` | Compare with account history. A change of network alone cannot establish identity or intent. |
+
+IP geolocation estimates where a network exits to the internet. Coordinates are approximate. ASN data describes a network operator, which may differ from the visitor's employer.
+
+## Network and security signals
+
+For a sign-in review, request only the network and risk fields you need. This example requires a plan with ASN, company and security data.
+
+```bash
+curl -fsS --max-time 10 --get 'https://ipfly.world/api' \
+  --data-urlencode "token=$IPFLY_TOKEN" \
+  --data-urlencode 'ip=8.8.8.8' \
+  --data-urlencode 'include=security' \
+  --data-urlencode 'fields=asn.asn,asn.name,company.domain,security.is_vpn,security.is_proxy,security.is_tor'
 ```
 
-> ⚠️ **Never call the API directly from client-side JavaScript, a mobile app bundle, or any code a user can inspect.** Your token will be visible in network requests and can be extracted and abused. **Always proxy requests through your own backend.**
-
-### 🎯 Restrict your token's origin
-
-Even proxied tokens are safer when locked down. In your dashboard, restrict a token to specific **IPs and domains** so it stops working the moment it's used from anywhere else — including a leaked or stolen copy.
-
-- Leaving both fields **empty** allows requests from any origin.
-- Once you add **at least one** IP or domain, the token works **only** from that allow-list.
-
----
-
-## 📨 Parameters
-
-All requests are plain HTTP `GET` calls. No special headers required.
-
-| Parameter | Type | Required | Description |
-|---|---|:---:|---|
-| `token` | string | ✅ | Your API authentication token |
-| `ip` | string | ➖ | IPv4 or IPv6 address to look up. Omit to detect the caller's IP |
-| `include` | string | ➖ | Extra field sets, e.g. `security` (plan-dependent) |
-
-### 🌐 IPv6
-
-IPv6 works out of the box and returns the same response shape — pass addresses exactly as written (e.g. `2001:4860:4860::8888`), no encoding needed.
-
-> If much of your traffic is IPv4-mapped via NAT64 or a CDN, the resolved location reflects the **edge or gateway**, not the end user.
-
----
-
-## 🧪 Sandbox & test IPs
-
-Well-known, stable IPs that are great for integration tests and demos:
-
-| IP | Good for testing | Typical result |
-|---|---|---|
-| `8.8.8.8` | Standard US result, hosting-type ASN | 🇺🇸 Mountain View, CA — Google LLC |
-| `1.1.1.1` | Anycast edge network, non-US | 🇦🇺 Sydney/Anycast — Cloudflare |
-| `9.9.9.9` | Privacy-focused resolver, EU-adjacent | 🇨🇭 Quad9 Foundation |
-| `2001:4860:4860::8888` | IPv6 code path | Same fields as IPv4, Google IPv6 DNS |
-| `127.0.0.1` / `10.0.0.0/8` | Negative test — private/reserved ranges | Returns an error; never publicly routable |
-
-> 🐛 **Common first bug:** testing from `localhost`. Your server's *outbound* IP (not `127.0.0.1`) is what gets geolocated. Behind a home router or corporate NAT, expect an approximate result centered on your ISP — that's normal for every IP geolocation provider.
-
----
+Keep three states for each flag. A value of `true` indicates a signal, `false` means the lookup did not flag it, and an absent or null value means unknown. Combine these signals with the user's account activity before deciding whether to ask for additional verification.
 
 ## Response fields
 
+Read only the keys you use and allow for missing or null values. Geography is in the `geo` group. Network ownership (`asn` and `company`) depends on your plan. For security signals, use an eligible token and `include=security`. An absent VPN flag means unknown.
+
+<details>
+<summary><b>Company data</b></summary>
+
+| Field | Meaning |
+| --- | --- |
+| `company.name` | Organization associated with the address |
+| `company.domain` | Organization domain, where available |
+| `company.type` | Organization category |
+
+</details>
+
 <details open>
-<summary><b>Standalone fields</b> — root-level, returned for every lookup</summary>
+<summary><b>Country and address fields</b></summary>
 
 | Field | Type | Description |
 |---|---|---|
@@ -194,8 +176,8 @@ Well-known, stable IPs that are great for integration tests and demos:
 | `district` | string | Optional | District or sub-region |
 | `city` | string | Optional | City name |
 | `zipcode` | string | Optional | ZIP / postal code |
-| `latitude` | string | Required | Latitude coordinate |
-| `longitude` | string | Required | Longitude coordinate |
+| `latitude` | string | Optional | Latitude coordinate |
+| `longitude` | string | Optional | Longitude coordinate |
 
 </details>
 
@@ -238,12 +220,12 @@ Well-known, stable IPs that are great for integration tests and demos:
 | `security.is_proxy` | boolean | IP is a known proxy |
 | `security.is_datacenter` | boolean | IP belongs to a datacenter allocation |
 | `security.is_anonymous` | boolean | IP is used for anonymization |
-| `security.is_known_attacker` | boolean | IP is used for DoS attacks, floods, etc. |
-| `security.is_known_abuser` | boolean | IP is used for abuse like hijacking, malware, etc. |
+| `security.is_known_attacker` | boolean | Reported attack activity |
+| `security.is_known_abuser` | boolean | Reported abuse activity |
 | `security.is_threat` | boolean | IP belongs to a high-risk threat |
 | `security.is_bogon` | boolean | IP belongs to a bogon CIDR range |
-| `security.blocklists` | array | Organic ban-lists the IP appears on |
-| `security.scores` | object | Reputation scores: `vpn_score`, `proxy_score`, `threat_score`, `trust_score` |
+| `security.blocklists` | array | Reported blocklist entries |
+| `security.scores` | object | Available reputation metrics include `vpn_score`, `proxy_score`, `threat_score`, `trust_score` |
 
 </details>
 
@@ -260,147 +242,31 @@ Well-known, stable IPs that are great for integration tests and demos:
 
 ---
 
-## 🚦 Errors
+## Handling errors and quotas
 
-Standard HTTP status codes: `2xx` success, `4xx` a problem with the request, `5xx` a problem on IPFly's end. Every error also returns a JSON body.
+| Status | Next step |
+| --- | --- |
+| `400` | Validate the address, JSON structure and number of unique IPs before retrying. |
+| `402` | Check the account's billing status. |
+| `403` | Check the API key, access restrictions and whether the operation is enabled. |
+| `429` | Pause the job. Inspect usage and remaining quota before resuming. |
+| `500` or `503` | Use bounded retries with backoff and jitter. A lost response may have already consumed quota. |
 
-| Status | Meaning | Typical cause |
-|:---:|---|---|
-| ✅ `200` | OK | Lookup succeeded |
-| `400` | Bad Request | Malformed or unparseable IP address |
-| `401` | Unauthorized | Missing or invalid token |
-| `403` | Forbidden | Token valid but suspended, or plan doesn't include this field set |
-| `404` | Not Found | No record for a private, reserved, or bogon IP |
-| `500` / `503` | Server Error | Transient issue on IPFly's side — **safe to retry with backoff** |
+A successful HTTP status on a bulk job describes the request as a whole. Check the rows before writing to your database. Keep the original records for a retry and retry only transient failures.
 
-```json
-// 401 Unauthorized
-{
-  "error": "Invalid API token! Please recheck your token or sign up at https://ipfly.world/billing"
-}
-```
+## Choosing a lookup method
 
-> 💡 Branch on the HTTP status (and any stable error code) rather than the human-readable message — message wording is meant for logs and dashboards and may evolve.
+| Input | SDK | HTTP |
+| --- | --- | --- |
+| One visitor at signup | Call the client with the visitor IP | `GET /api` with `ip` |
+| A few repeated IPs in a worker | Use the SDK cache and batch helper | One GET per cache miss, plus any retries |
+| A report with many distinct IPs | Use a runnable REST sample below | One POST per group of up to 100 IPs |
 
----
+[Node.js bulk](https://github.com/ipflyworld/geolocation-javascript/blob/main/examples/bulk.cjs) · [Python bulk](https://github.com/ipflyworld/geolocation-python/blob/main/examples/bulk.py) · [PHP bulk](https://github.com/ipflyworld/geolocation-php/blob/main/examples/bulk.php) · [Ruby bulk](https://github.com/ipflyworld/geolocation-ruby/blob/main/examples/bulk.rb) · [.NET bulk](https://github.com/ipflyworld/geolocation-dotnet/blob/main/examples/bulk/Program.cs)
 
-## 🧠 Best Practices
+## Additional HTTP examples
 
-Patterns that separate integrations that hold up in production from ones that break under real traffic.
-
-| | Practice | Why |
-|:---:|---|---|
-| 🗄️ | **Cache by IP** | A given IP's location rarely changes hour to hour. Caching responses for 12–24 hours keyed on the IP cuts request volume dramatically — most apps see 80%+ hit rates once they have returning users. |
-| 🔐 | **Keep the token server-side** | Proxy lookups through your backend. A token in a browser bundle or mobile app will eventually be scraped and used to burn your quota. |
-| 🚩 | **Treat security flags as signals, not verdicts** | `is_vpn`, `is_proxy`, and `is_tor` are strong risk signals, not proof of intent. Combine them with your own account/behavior signals before blocking — false positives on shared corporate NATs and mobile carrier gateways are common with every provider. |
-| 🪂 | **Fail open, not closed** | If a lookup errors or times out, don't block checkout/login/page load on it. Fall back safely (no personalization, conservative currency) and log the failure. |
-| 📦 | **Batch thoughtfully** | For large IP lists, use a bounded worker pool (5–10 concurrent requests) instead of firing everything at once — friendlier to the API and easier to reason about failures. |
-| ⚖️ | **Mind data-retention rules** | An IP paired with derived location data can count as personal data under GDPR and similar regimes. Apply the same retention/deletion policies you use for other user PII. |
-
----
-
-## 💻 Code Examples
-
-The same lookup in eight flavors. Every snippet uses only the standard library or one common HTTP package — **no IPFly-specific SDK required**.
-
-<details open>
-<summary><b>cURL</b></summary>
-
-```bash
-curl "https://ipfly.world/api?token=YOUR_TOKEN"
-curl "https://ipfly.world/api?token=YOUR_TOKEN&ip=8.8.8.8"
-
-# Pretty-print with jq
-curl -s "https://ipfly.world/api?token=YOUR_TOKEN&ip=8.8.8.8" | jq .
-```
-
-</details>
-
-<details>
-<summary><b>JavaScript</b> (browser / Deno)</summary>
-
-```javascript
-const res = await fetch('https://ipfly.world/api?token=YOUR_TOKEN&ip=8.8.8.8');
-if (!res.ok) throw new Error(`IPFly error: ${res.status}`);
-const data = await res.json();
-
-console.log(data.country_name);     // "United States"
-console.log(data.city);             // "Mountain View"
-console.log(data.security.is_vpn);  // false
-console.log(data.currency.symbol);  // "$"
-```
-
-> ⚠️ Exposes your token in the browser — see [Authentication](#-authentication).
-
-</details>
-
-<details>
-<summary><b>Node.js</b> 18+</summary>
-
-```javascript
-// Native fetch, no dependencies needed on Node 18+
-async function lookupIP(ip) {
-  const url = new URL('https://ipfly.world/api');
-  url.searchParams.set('token', process.env.IPFLY_TOKEN);
-  if (ip) url.searchParams.set('ip', ip);
-
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`IPFly ${res.status}`);
-  return res.json();
-}
-
-const geo = await lookupIP('8.8.8.8');
-console.log(geo.country_name, geo.asn.name);
-```
-
-</details>
-
-<details>
-<summary><b>PHP</b></summary>
-
-```php
-<?php
-$url  = 'https://ipfly.world/api?token=' . urlencode($_ENV['IPFLY_TOKEN']) . '&ip=8.8.8.8';
-$ctx  = stream_context_create(['http' => ['timeout' => 5]]);
-$json = @file_get_contents($url, false, $ctx);
-
-if ($json === false) {
-    // network-level failure — fail open
-    exit;
-}
-
-$data = json_decode($json, true);
-if (isset($data['error'])) {
-    error_log('IPFly error: ' . json_encode($data['error']));
-    exit;
-}
-
-echo $data['country_name'];        // "United States"
-echo $data['security']['is_vpn'];  // false
-```
-
-</details>
-
-<details>
-<summary><b>Python</b></summary>
-
-```python
-import os
-import requests
-
-def lookup_ip(ip: str | None = None, timeout: float = 5.0) -> dict:
-    params = {"token": os.environ["IPFLY_TOKEN"]}
-    if ip:
-        params["ip"] = ip
-    r = requests.get("https://ipfly.world/api", params=params, timeout=timeout)
-    r.raise_for_status()
-    return r.json()
-
-data = lookup_ip("8.8.8.8")
-print(data["city"], data["asn"]["name"])  # Mountain View Google LLC
-```
-
-</details>
+Use the [five SDK guides](#choose-your-integration) for language-specific setup, error handling and runnable examples. The snippets below use standard HTTP clients.
 
 <details>
 <summary><b>Java</b> 11+</summary>
@@ -410,40 +276,25 @@ import java.net.URI;
 import java.net.http.*;
 import java.time.Duration;
 
-var client = HttpClient.newBuilder()
-    .connectTimeout(Duration.ofSeconds(5))
-    .build();
+class Lookup {
+    public static void main(String[] args) throws Exception {
+        var client = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(5))
+            .build();
 
-var request = HttpRequest.newBuilder()
-    .uri(URI.create("https://ipfly.world/api?token=" + System.getenv("IPFLY_TOKEN") + "&ip=8.8.8.8"))
-    .timeout(Duration.ofSeconds(5))
-    .build();
+        var token = java.net.URLEncoder.encode(System.getenv("IPFLY_TOKEN"), java.nio.charset.StandardCharsets.UTF_8);
+        var request = HttpRequest.newBuilder()
+            .uri(URI.create("https://ipfly.world/api?token=" + token + "&ip=8.8.8.8"))
+            .timeout(Duration.ofSeconds(5))
+            .build();
 
-var response = client.send(request, HttpResponse.BodyHandlers.ofString());
-if (response.statusCode() != 200) {
-    throw new RuntimeException("IPFly error: " + response.statusCode());
+        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) {
+            throw new RuntimeException("IPFly error: " + response.statusCode());
+        }
+        System.out.println(response.body());
+    }
 }
-System.out.println(response.body());
-```
-
-</details>
-
-<details>
-<summary><b>Ruby</b></summary>
-
-```ruby
-require 'net/http'
-require 'json'
-
-uri = URI("https://ipfly.world/api")
-uri.query = URI.encode_www_form(token: ENV['IPFLY_TOKEN'], ip: '8.8.8.8')
-
-response = Net::HTTP.get_response(uri)
-data     = JSON.parse(response.body)
-raise "IPFly error: #{data['error']}" if data['error']
-
-puts data['country_name']
-puts data['security']['is_vpn']
 ```
 
 </details>
@@ -471,12 +322,14 @@ func main() {
     client := &http.Client{Timeout: 5 * time.Second}
     resp, err := client.Get("https://ipfly.world/api?" + q.Encode())
     if err != nil {
-        panic(err)
+        panic("IPFly request failed")
     }
     defer resp.Body.Close()
 
     var data map[string]interface{}
-    json.NewDecoder(resp.Body).Decode(&data)
+    if resp.StatusCode != 200 || json.NewDecoder(resp.Body).Decode(&data) != nil {
+        panic("IPFly lookup failed")
+    }
     fmt.Println(data["country_name"])
 }
 ```
@@ -485,27 +338,8 @@ func main() {
 
 ---
 
-## 📚 Official SDKs
+## Developer resources
 
-Want caching, retries, rate limiting, and batch lookups without writing them yourself? Drop-in, dependency-free clients:
+[Full API reference](https://ipfly.world/documentation) · [Account and key management](https://ipfly.world/billing/panel) · [Support](https://ipfly.world/contact/)
 
-| SDK | File | Docs |
-|---|---|---|
-| 🟨 **JavaScript** | [`ipfly-sdk.js`](https://ipfly.world/sdk/javascript) |
-| 🐍 **Python** | [`ipfly_sdk.py`](https://ipfly.world/sdk/python) |
-
----
-
-## 🤖 For AI & crawlers
-
-Machine-readable references live at [`/llms.txt`](https://ipfly.world/llms.txt) (concise index) and [`/llms-full.txt`](https://ipfly.world/llms-full.txt) (complete reference).
-
----
-
-<div align="center">
-
-**[Get your free API token →](https://ipfly.world)**
-
-Built for developers who'd rather ship features than wrangle geolocation data.
-
-</div>
+For tools that consume plain text, use the [documentation index](https://ipfly.world/llms.txt) or the [expanded reference](https://ipfly.world/llms-full.txt).

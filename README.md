@@ -13,8 +13,8 @@
 | [JavaScript / Node.js](https://github.com/ipflyworld/geolocation-javascript) | `npm install ipfly` | Suggest a signup country in a Node.js backend |
 | [Python](https://github.com/ipflyworld/geolocation-python) | `python -m pip install ipfly` | Count unique addresses by country from an export |
 | [PHP](https://github.com/ipflyworld/geolocation-php) | `composer require ipfly/ipfly` | Suggest a supported currency at checkout |
-| [Ruby](https://github.com/ipflyworld/geolocation-ruby) | [Download ipfly_sdk.rb](https://ipfly.world/libs/ruby-sdk/ipfly_sdk.rb) | Set a time zone default for Rails users |
-| [C# / .NET](https://github.com/ipflyworld/geolocation-dotnet) | [Download IPFlyClient.cs](https://ipfly.world/libs/dotnet-sdk/IPFlyClient.cs) | Cancel an async lookup when a request ends |
+| [Ruby](https://github.com/ipflyworld/geolocation-ruby) | [`gem install ipfly`](https://rubygems.org/gems/ipfly) | Set a time zone default for Rails users |
+| [C# / .NET](https://github.com/ipflyworld/geolocation-dotnet) | [`dotnet add package IPFly`](https://www.nuget.org/packages/IPFly) | Cancel an async lookup when a request ends |
 
 The SDKs handle caching, retries and concurrent lookups. For a single HTTP request across many IPs, start with [bulk POST](#bulk-ip-lookup). Each SDK repository includes a runnable REST example alongside its client.
 

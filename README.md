@@ -43,6 +43,18 @@ Example response for a country picker and currency suggestion
 - **Server lookup** — omit `ip` to locate the caller's outbound IP. A request from your backend usually returns your hosting provider's location.
 - **IPv6 test** — try `2001:4860:4860::8888`. Test for the fields you consume. Anycast, VPNs and mobile networks can change the apparent location.
 
+### CORS and API keys
+
+The [IPFly endpoint](https://ipfly.world/documentation) at `https://ipfly.world/api` supports CORS. Its preflight response allows origin `*` and methods `GET`, `POST` and `OPTIONS`. You can check these headers without a token.
+
+```bash
+curl -sS -i -X OPTIONS 'https://ipfly.world/api' \
+  -H 'Origin: https://example.com' \
+  -H 'Access-Control-Request-Method: GET'
+```
+
+Lookups require an API key in the `token` query parameter. Keep the key on your server. A browser app can request the fields it needs from your backend, which calls IPFly on its behalf.
+
 ## Bulk IP lookup
 
 For a nightly SaaS usage report, deduplicate addresses first. Send a JSON object containing `ips` and keep the filters in the URL. This request returns a list for importing into a table.

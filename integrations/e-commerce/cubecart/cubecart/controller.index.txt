@@ -1,0 +1,13 @@
+<?php
+(static function () {
+    if (!defined('CC_ROOT_DIR') || isset($_GET['_g']) || isset($_GET['_e'])) return;
+    if (!in_array($_GET['_a'] ?? '', ['','index','product','category','search','saleitems','featured'],true)) return;
+    $store = require CC_ROOT_DIR.'/includes/ipfly/cubecart.php';
+    $path = trim((string)getenv('IPFLY_DENY_PATH'));
+    $current = explode('?',$_SERVER['REQUEST_URI'] ?? '/',2)[0];
+    if ($store->safePath($path) && rtrim($current,'/') === rtrim($path,'/')) return;
+    if ($store->blocked()) {
+        $store->redirect($path);
+        $store->reject();
+    }
+})();

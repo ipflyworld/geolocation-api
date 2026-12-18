@@ -1,0 +1,28 @@
+{
+    "id": "8a440c04884106aa",
+    "slug": "cakephp-visitor-country-controller-components",
+    "views": 0,
+    "title": "Choose a help center in CakePHP with a visitor country code",
+    "content": "<p>A support page has different opening hours for Canadian and international callers. Putting a country lookup in the header, the contact block and the footer would make the same decision three times. A CakePHP controller can choose the link once and pass it to the view.</p>\n<h2>Load the components you need</h2>\n<p>The downloads target CakePHP 5.x with PHP 8.2+ and cURL. Copy <code>IpflyGeoComponent.php</code> from the ZIP into <code>src/Controller/Component/</code>. The optional security ZIP adds <code>IpflySecurityComponent.php</code> to the same directory. Set <code>IPFLY_TOKEN</code> for the PHP worker.</p>\n<p>In the controller’s existing initialization method, after the parent initialization, load the components you installed. Omit the second line if the page only needs a country.</p>\n<pre><code>$this-&gt;loadComponent('IpflyGeo');\n$this-&gt;loadComponent('IpflySecurity');</code></pre>\n<h2>Make one small decision in the action</h2>\n<pre><code>$ip = $this-&gt;request-&gt;clientIp();\n$geo = $this-&gt;IpflyGeo-&gt;lookup($ip);\n$canada = ($geo['country_code2'] ?? null) === 'CA';\n$this-&gt;set('helpPath', $canada ? '/ca/help' : '/help');</code></pre>\n<p>Use existing local paths. Keep a link to the full directory available for visitors working abroad. A private address or unavailable lookup falls back to the general help page.</p>\n<h2>Keep optional signals inside the controller</h2>\n<p>If your support team has a separate diagnostic action, call the second component there. A visitor opening the public hours page has no need for a security lookup.</p>\n<pre><code>$flags = $this-&gt;IpflySecurity-&gt;lookup($this-&gt;request-&gt;clientIp());\n$vpn = $flags['is_vpn'] ?? null;</code></pre>\n<p>Compare the result strictly with <code>true</code> or <code>false</code>. A missing value means the signal is unavailable. Keep the result out of the public view and reuse the component within the request.</p>\n<p>Test from behind your actual trusted proxy configuration. If every visitor sees the same help center, verify the address reaching <code>clientIp()</code> and check whether a shared HTML cache is serving the previous response.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#cakephp-geo\">CakePHP Geolocation</a> · <a href=\"/assets/downloads/ipfly-cakephp-geo-1.0.0.zip\">Download CakePHP Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#cakephp-security\">CakePHP Security</a> · <a href=\"/assets/downloads/ipfly-cakephp-security-1.0.0.zip\">Download CakePHP Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Load IPFly components in a CakePHP 5 controller, select a regional support link and read optional VPN signals without sending raw lookup data to the view.",
+    "cover_image": "/billing/img-api.php?text=CakePHP&subtitle=Controller+components&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "CakePHP",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "CakePHP 5 IP Geolocation and Security Components",
+    "seo_desc": "Load IPFly components in a CakePHP 5 controller, select a regional support link and read optional VPN signals without sending raw lookup data to the view.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

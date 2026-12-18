@@ -1,0 +1,28 @@
+{
+    "id": "fe4e6d134db6ad5f",
+    "slug": "prestashop-catalog-country-filter",
+    "views": 0,
+    "title": "Apply a country rule to PrestaShop catalog pages",
+    "content": "<p>A regional product link returns a 403 in a private browser window but opens normally through a cached category page. Before rewriting your rule, check which request actually reached PrestaShop.</p>\n<p>IPFly Catalog Blocker uses <code>actionFrontControllerInitAfter</code>. It handles selected storefront controllers, including product, category, search, manufacturer and supplier pages. A full-page cache that answers earlier can bypass the module entirely.</p>\n<h2>Install with Module Manager</h2>\n<p>On a staging copy of PrestaShop 8 or 9, verify that your PHP release supports the store and meets the module’s PHP 8.1+ and cURL requirements. Upload the original ZIP in <strong>Module Manager</strong> and install the IPFly module.</p>\n<p>Set <code>IPFLY_TOKEN</code> for the storefront workers. Select two-letter country codes using the local <code>countries.html</code> helper. To test a single country, put the following values in your server environment.</p>\n<pre><code>IPFLY_BLOCK_COUNTRIES=CA\nIPFLY_BLOCK_MESSAGE=Contact our team for regional availability.</code></pre>\n<p>Clear the PrestaShop cache. Exclude the affected pages from shared full-page and CDN caching and remove older cached responses.</p>\n<h2>Compare two customer sessions</h2>\n<p>Choose a product reachable through both category navigation and search. Open those three URLs as a guest from a matching network. Repeat from an allowed network using the same paths. A denied response from one session must never be reused for the other.</p>\n<p>If every request appears to come from one country, verify the trusted proxy setup before changing the country list. If no rule applies, check the PHP worker environment. Invalid lists disable blocking, and a failed lookup leaves the page open.</p>\n<h2>Keep a rollback path</h2>\n<p>Disable the module in Module Manager and retest the product through the usual delivery path. Clear cached denials if needed. Keep order and delivery restrictions in the relevant checkout settings.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#prestashop\">Catalog Blocker</a> · <a href=\"/assets/downloads/ipfly-prestashop-1.0.0.zip\">Download Catalog Blocker ZIP</a></li></ul>",
+    "excerpt": "Install IPFly Catalog Blocker with Module Manager, choose countries and check that product, category and search pages behave consistently through your cache.",
+    "cover_image": "/billing/img-api.php?text=PrestaShop&subtitle=Catalog+country+filter&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "PrestaShop",
+        "PrestaShop 8",
+        "PrestaShop 9",
+        "Country rules",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "PrestaShop 8 and 9 Catalog Country Filter",
+    "seo_desc": "Install IPFly Catalog Blocker with Module Manager, choose countries and check that product, category and search pages behave consistently through your cache.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

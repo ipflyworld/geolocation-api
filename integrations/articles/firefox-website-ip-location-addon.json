@@ -1,0 +1,28 @@
+{
+    "id": "d0904856e2575cd7",
+    "slug": "firefox-website-ip-location-addon",
+    "views": 0,
+    "title": "Check a website’s network location from Firefox",
+    "content": "<p>Two colleagues load the same website from different countries and see different network providers in their reports. The first thing to compare is the address Firefox resolves for that hostname. A site can distribute traffic across several networks.</p>\n<p>IPFly Site Location runs from the Firefox toolbar. It checks one public address for the active website when you ask for a lookup. It does not identify where the site owner lives or where the person reading the page is located.</p>\n<h2>Load the temporary add-on</h2>\n<ol><li>Extract the Firefox ZIP into a folder you can keep for testing.</li><li>Open <code>about:debugging#/runtime/this-firefox</code> and choose <strong>Load Temporary Add-on</strong>.</li><li>Select <code>manifest.json</code> inside the extracted folder. Open a public website and select IPFly Site Location in the extensions menu.</li></ol>\n<p>The package is a temporary development build. After restarting Firefox, repeat the loading step to use it again.</p>\n<h2>Inspect the host before the request</h2>\n<p>Check the hostname shown in the popup. Use a public site you are authorized to examine. Enter your <a href=\"/billing/\">IPFly key</a> and choose <strong>Lookup</strong>. Firefox resolves the name through its DNS API. The extension selects one public address and sends it to IPFly for location and network details.</p>\n<p>The key field clears when the popup closes. Opening the popup alone does not perform a lookup. An internal browser page or a private IP will not produce a public result.</p>\n<h2>Compare the two reports</h2>\n<p>Record the hostname, IP and network name together. If the addresses differ, compare the corresponding ASNs before drawing conclusions from the city. A CDN can return different edges for the same name, and an address can represent shared infrastructure. A missing time zone or network field simply leaves less information to compare.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#firefox\">Site Location</a> · <a href=\"/assets/downloads/ipfly-firefox-1.0.0.zip\">Download Site Location ZIP</a></li></ul>\n<p>The <a href=\"/billing/blog-post?slug=chrome-website-ip-public-dns\">Chrome extension</a> uses a different resolver.</p>",
+    "excerpt": "Load the temporary Firefox add-on, check which hostname will be resolved and interpret the city, time zone and network returned for one public IP.",
+    "cover_image": "/billing/img-api.php?text=Firefox&subtitle=Website+IP+lookup&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Firefox",
+        "DNS",
+        "Browser extension",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Firefox IP Lookup with the IPFly Site Location Add-on",
+    "seo_desc": "Load the temporary Firefox add-on, check which hostname will be resolved and interpret the city, time zone and network returned for one public IP.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

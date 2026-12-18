@@ -1,0 +1,28 @@
+{
+    "id": "ae4b8b3642b4ea88",
+    "slug": "joomla-country-rules-landing-page",
+    "views": 0,
+    "title": "How to route one Joomla landing page by country",
+    "content": "<p>You want visitors to a campaign page to find the right local offer. A redirect across the whole site would also affect bookmarks, support pages and links people share. Start with a single entry path that you can test independently.</p>\n<p>IPFly Country Rules for Joomla 5.4 can redirect a matching request or return a 403 for that path. This example uses a redirect and keeps the original page useful when a lookup fails.</p>\n<h2>Prepare two real pages</h2>\n<p>Create an entry page at <code>/choose-region</code> and a Canadian edition at <code>/canada</code>. Put a manual country selector on the entry page. Visit both URLs directly before enabling the plugin. If Joomla lives in a subdirectory, include that prefix in the paths.</p>\n<h2>Configure the rule</h2>\n<ol><li>Enable PHP cURL and set <code>IPFLY_TOKEN</code> in the web server’s PHP environment. Obtain a dedicated key from the <a href=\"/billing/\">dashboard</a>.</li><li>Install the ZIP through <strong>System → Install → Extensions</strong>. Find IPFly Country Rules under <strong>System → Manage → Plugins</strong>.</li><li>Choose <strong>Redirect</strong>. Supply the entry path, country codes and destination, then enable the plugin and save.</li></ol>\n<pre><code>Entry path     /choose-region\nCountry codes  CA\nDestination    /canada</code></pre>\n<p>Exclude the entry URL from Joomla page caching and any CDN cache. Make sure a trusted proxy restores the visitor’s address before PHP receives the request.</p>\n<h2>Check the response in the browser</h2>\n<p>Open the network panel and visit <code>/choose-region?campaign=spring</code>. A matching GET returns a temporary 302 to <code>/canada</code>. The plugin drops the query string. If attribution matters, test the reporting impact before sending campaign traffic.</p>\n<p>An unmatched visitor should remain on the original page. Repeat with a missing key in staging to verify the selector is still usable. Follow the entire redirect chain once. Another extension sending <code>/canada</code> back to the entry path would create a loop.</p>\n<p>If the entry page is unavailable in a market, the 403 action is an alternative. Disable the plugin to remove the rule and clear any previously cached responses.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/cms#joomla\">Country Rules</a> · <a href=\"/assets/downloads/ipfly-joomla-1.0.0.zip\">Download Country Rules ZIP</a></li></ul>",
+    "excerpt": "Configure a Joomla 5.4 country rule for one entry path. Test a temporary redirect, an unmatched country and the fallback when IP geolocation is unavailable.",
+    "cover_image": "/billing/img-api.php?text=Joomla&subtitle=Landing+page+rules&color=green&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Joomla",
+        "Country redirect",
+        "Joomla 5.4",
+        "Localization",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Joomla Country Redirects with IPFly Country Rules",
+    "seo_desc": "Configure a Joomla 5.4 country rule for one entry path. Test a temporary redirect, an unmatched country and the fallback when IP geolocation is unavailable.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

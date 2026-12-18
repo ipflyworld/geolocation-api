@@ -1,0 +1,28 @@
+{
+    "id": "457736240f89b2f7",
+    "slug": "slack-ip-lookup-slash-command",
+    "views": 0,
+    "title": "Add a private IP lookup command to a Slack workspace",
+    "content": "<p>A support engineer wants to check which network is associated with a public address during a conversation. Posting the full API response in a channel would expose more data than the team needs. The IPFly Slack handler replies only to the person who invoked the command.</p>\n<p>The integration consists of one PHP endpoint and a slash command configured in your own workspace. The handler validates the request before it spends lookup quota.</p>\n<h2>Prepare the endpoint</h2>\n<p>Host only <code>ipfly.php</code> at an HTTPS address on a PHP 8.2+ server with cURL. Keep the server clock synchronized and disable public error output. Configure three environment variables for the PHP worker.</p>\n<ol><li><code>SLACK_SIGNING_SECRET</code> verifies the signature on the original request body.</li><li><code>SLACK_TEAM_ID</code> restricts the handler to your intended workspace.</li><li><code>IPFLY_TOKEN</code> supplies a dedicated <a href=\"/billing/\">API key</a> for public address lookups.</li></ol>\n<p>In a test Slack app, enable slash commands with the <code>commands</code> scope. Register <code>/ipfly</code> and use the HTTPS handler as the request URL. Install the app in the test workspace.</p>\n<h2>Run a public example</h2>\n<pre><code>/ipfly 8.8.8.8</code></pre>\n<p>The reply can include the address, city, region, country, time zone and network name. Check that a second participant cannot see the response. Then try a private address such as <code>10.0.0.1</code>. You should receive a usage hint without making an IPFly lookup.</p>\n<h2>Diagnose a failure without logging secrets</h2>\n<p>For an unauthorized response, check the workspace ID, signing secret and timestamp. The handler rejects signatures outside a five-minute window. A lookup error after verification points instead to the key, quota or connection. The outbound request has a short timeout to keep the Slack response prompt.</p>\n<p>Avoid logging full request bodies or outbound query strings. A private response limits channel visibility, but Slack still processes the command text. Only submit addresses appropriate for that workspace.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#slack\">IP Lookup</a> · <a href=\"/assets/downloads/ipfly-slack-1.0.0.zip\">Download IP Lookup ZIP</a></li></ul>\n<p>To send selected results into a workflow, see <a href=\"/billing/blog-post?slug=pipedream-ip-geolocation-security-steps\">the Pipedream guide</a>.</p>",
+    "excerpt": "Host the IPFly slash command, verify requests from one Slack workspace and test private location replies, invalid input and timeouts.",
+    "cover_image": "/billing/img-api.php?text=Slack&subtitle=Slash+command&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Slack",
+        "Slack app",
+        "PHP",
+        "Workflow automation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Slack IP Lookup Command with IPFly and PHP",
+    "seo_desc": "Host the IPFly slash command, verify requests from one Slack workspace and test private location replies, invalid input and timeouts.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

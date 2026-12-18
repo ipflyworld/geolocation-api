@@ -1,0 +1,28 @@
+{
+    "id": "b44062a192e53c86",
+    "slug": "rails-request-scoped-ip-geolocation",
+    "views": 0,
+    "title": "Reuse an IP lookup across a Rails controller and its views",
+    "content": "<p>A news site shows an edition suggestion in the masthead and a regional newsletter link below each story. If the two components choose their edition independently, they can disagree or spend quota twice. Calculate the edition once in the controller.</p>\n<h2>Add the services to Rails</h2>\n<p>The Ruby packages target Rails 7+ and Ruby 3.1+ with Net::HTTP, IPAddr, JSON and OpenSSL. Copy <code>app/services/ipfly_geo.rb</code> into your application. Add <code>app/services/ipfly_security.rb</code> for actions that require network indicators.</p>\n<p>Set <code>IPFLY_TOKEN</code> in the server environment and restart the application. Rails autoloads the service classes from their filenames.</p>\n<h2>Pass a small result to the view</h2>\n<p>In the controller action, prefer an edition the reader has explicitly selected. Only request a location if that choice is absent.</p>\n<pre><code>@edition = session[:edition]\nunless %w[global canada].include?(@edition)\n  geo = IpflyGeo.for_request(request)\n  @edition = geo[\"country_code2\"] == \"CA\" ? \"canada\" : \"global\"\nend</code></pre>\n<p>The service stores its result in <code>request.env</code> during this request. If another component calls <code>IpflyGeo.for_request(request)</code> it can reuse the result. The next request has its own state.</p>\n<h2>Choose a fragment cache key</h2>\n<p>If the newsletter block only varies between two editions, use the edition in its fragment key. Do not cache a full location response or a raw address with the article. Check the two variants using the same article ID.</p>\n<p>A private support action can read <code>IpflySecurity.for_request(request)[\"is_vpn\"]</code> separately. Keep <code>nil</code> distinct from <code>false</code>. A security lookup serves a different purpose and can use additional quota.</p>\n<h2>Test the next request</h2>\n<p>Render the masthead and newsletter together with a Canadian fixture. Then load the same story with an empty location result and no saved preference. Expect both components to use the global edition. If just one changes, inspect its fragment cache before changing the IP service.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#rails-geo\">Ruby on Rails Geolocation</a> · <a href=\"/assets/downloads/ipfly-rails-geo-1.0.0.zip\">Download Ruby on Rails Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#rails-security\">Ruby on Rails Security</a> · <a href=\"/assets/downloads/ipfly-rails-security-1.0.0.zip\">Download Ruby on Rails Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Use IPFly’s Ruby on Rails services to suggest a regional edition, reuse request data and keep optional network signals out of shared fragments.",
+    "cover_image": "/billing/img-api.php?text=Ruby+on+Rails&subtitle=Request-scoped+lookups&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Ruby on Rails",
+        "Ruby",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Rails IP Geolocation with Request-Scoped Services",
+    "seo_desc": "Use IPFly’s Ruby on Rails services to suggest a regional edition, reuse request data and keep optional network signals out of shared fragments.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

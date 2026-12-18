@@ -1,0 +1,28 @@
+{
+    "id": "a14606cfd88440ed",
+    "slug": "laravel-currency-country-ip-geolocation",
+    "views": 0,
+    "title": "Suggest a currency in Laravel without overriding the customer",
+    "content": "<p>A returning shopper has selected euros but opens the store from a US office. The store should remember euros. A first-time visitor with no preference can still benefit from a currency suggestion. Put that distinction in the controller before making a lookup.</p>\n<h2>Install the two services independently</h2>\n<p>The packages target Laravel 12.x, PHP 8.2+ and cURL. Copy <code>IpflyGeo.php</code> into <code>app/Services/</code>. The optional network service is <code>app/Services/IpflySecurity.php</code>. Set <code>IPFLY_TOKEN</code> in the PHP worker environment and restart persistent workers after changing it.</p>\n<h2>Check the session before calling IPFly</h2>\n<p>The example storefront supports three currencies. Adapt this list to the prices your store can actually display.</p>\n<pre><code>$allowed = ['USD', 'EUR', 'CAD'];\n$currency = session('currency');\nif (!in_array($currency, $allowed, true)) {\n    $client = app(\\App\\Services\\IpflyGeo::class);\n    $geo = $client-&gt;lookup(request()-&gt;ip());\n    $guess = $geo['currency']['code'] ?? null;\n    $currency = in_array($guess, $allowed, true) ? $guess : 'USD';\n}</code></pre>\n<p>The nested <code>currency.code</code> describes a possible regional default. This code neither converts prices nor saves the guess as the shopper’s choice. Save a preference only when the shopper selects it. A supported session value skips the lookup entirely.</p>\n<h2>Keep network signals separate from pricing</h2>\n<p>If you maintain a private review page, resolve <code>app(\\App\\Services\\IpflySecurity::class)</code> there. Its <code>lookup(request()-&gt;ip())</code> returns available flags such as <code>is_vpn</code>. A missing flag is unknown. Keep the price list independent of those flags.</p>\n<h2>Test the order of precedence</h2>\n<p>Start with a saved EUR choice and a CAD lookup fixture. Expect EUR. Clear the session and expect CAD. Remove the currency group and expect USD. Repeat after enabling your production-style cache on staging. Use a private response or correctly varied cache whenever rendered prices depend on the shopper.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#laravel-geo\">Laravel Geolocation</a> · <a href=\"/assets/downloads/ipfly-laravel-geo-1.0.0.zip\">Download Laravel Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#laravel-security\">Laravel Security</a> · <a href=\"/assets/downloads/ipfly-laravel-security-1.0.0.zip\">Download Laravel Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Resolve IPFly services in Laravel 12, read a nested currency code and test how saved choices, missing fields and VPN signals affect a storefront.",
+    "cover_image": "/billing/img-api.php?text=Laravel&subtitle=Currency+suggestions&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Laravel",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Laravel IP Geolocation for Currency Suggestions",
+    "seo_desc": "Resolve IPFly services in Laravel 12, read a nested currency code and test how saved choices, missing fields and VPN signals affect a storefront.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

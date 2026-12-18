@@ -4,7 +4,7 @@
 
 [Get an API key](https://ipfly.world/billing/) · [API reference](https://ipfly.world/documentation) · [Try a lookup](https://ipfly.world/documentation#try-it-live) · [Plans](https://ipfly.world/pricing) · [Status](https://ipfly.world/status)
 
-[Bulk lookup](#bulk-ip-lookup) · [Field selection](#shape-the-json-response) · [Response fields](#response-fields) · [Errors](#handling-errors-and-quotas)
+[Plugins and guides](integrations/) · [Bulk lookup](#bulk-ip-lookup) · [Field selection](#shape-the-json-response) · [Response fields](#response-fields) · [Errors](#handling-errors-and-quotas)
 
 ## Choose your integration
 
@@ -17,6 +17,21 @@
 | [C# / .NET](https://github.com/ipflyworld/geolocation-dotnet) | [`dotnet add package IPFly`](https://www.nuget.org/packages/IPFly) | Cancel an async lookup when a request ends |
 
 The SDKs handle caching, retries and concurrent lookups. For a single HTTP request across many IPs, start with [bulk POST](#bulk-ip-lookup). Each SDK repository includes a runnable REST example alongside its client.
+
+## IP geolocation plugins and extensions
+
+[Browse 55 downloads and 31 platform guides](integrations/) for IPv4 and IPv6 geolocation, country redirects, traffic analytics and workflow automation. Each guide includes a practical example, source code and installation notes.
+
+| Category | Platform guides |
+| --- | --- |
+| [WordPress](integrations/blog/) | [WordPress](integrations/blog/wordpress/) |
+| [CMS extensions](integrations/cms/) | [Drupal](integrations/cms/drupal/) · [Joomla](integrations/cms/joomla/) · [Wix](integrations/cms/wix/) |
+| [Analytics and logs](integrations/analytics/) | [AWStats](integrations/analytics/awstats/) · [Elasticsearch](integrations/analytics/elasticsearch/) · [Logstash](integrations/analytics/logstash/) · [Matomo](integrations/analytics/matomo/) |
+| [Web frameworks](integrations/framework/) | [CakePHP](integrations/framework/cakephp/) · [CodeIgniter](integrations/framework/codeigniter/) · [FastAPI](integrations/framework/fastapi/) · [Flask](integrations/framework/flask/) · [Laravel](integrations/framework/laravel/) · [Ruby on Rails](integrations/framework/rails/) · [Yii](integrations/framework/yii/) |
+| [E-commerce](integrations/e-commerce/) | [CubeCart](integrations/e-commerce/cubecart/) · [LiteCart](integrations/e-commerce/litecart/) · [Magento](integrations/e-commerce/magento/) · [OpenCart](integrations/e-commerce/opencart/) · [PrestaShop](integrations/e-commerce/prestashop/) · [Shopify](integrations/e-commerce/shopify/) · [WHMCS](integrations/e-commerce/whmcs/) · [Zen Cart](integrations/e-commerce/zen-cart/) |
+| [Browsers, data and automation](integrations/others/) | [Chrome](integrations/others/chrome/) · [Firefox](integrations/others/firefox/) · [Microsoft Excel](integrations/others/excel/) · [Nmap](integrations/others/nmap/) · [Pipedream](integrations/others/pipedream/) · [Slack](integrations/others/slack/) · [Vinyl Cache](integrations/others/vinyl-cache/) · [Zapier](integrations/others/zapier/) |
+
+For [n8n IP geolocation workflows](https://github.com/ipflyworld/n8n-nodes-ipfly), use the standalone node. To find an integration programmatically, read the [JSON catalog](integrations/catalog.json).
 
 ## IP to location in one request
 

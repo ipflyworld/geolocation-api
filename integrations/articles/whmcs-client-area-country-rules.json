@@ -1,0 +1,27 @@
+{
+    "id": "2b21ae0078463552",
+    "slug": "whmcs-client-area-country-rules",
+    "views": 0,
+    "title": "How to test country restrictions in the WHMCS client area",
+    "content": "<p>A customer traveling abroad can still need an invoice, a download or an answer to a ticket. Before adding a regional rule to a hosting portal, write down which customer journeys need to stay available. Signing in is only the first step in most of them.</p>\n<p>IPFly Client Area Blocker attaches to the WHMCS <code>ClientAreaPage</code> hook. Its list includes the client dashboard, support ticket pages, the knowledge base, announcements and downloads. A country added to the rule can affect several of those pages at once.</p>\n<h2>Install with an empty list</h2>\n<p>Merge the package’s <code>includes/</code> directory into a staging WHMCS installation. The hook loads automatically. Use PHP 8.1+ with cURL on a compatible installation and provide a dedicated <code>IPFLY_TOKEN</code> in the server environment. Start with an empty country list and check the ordinary client journey.</p>\n<h2>Test one country</h2>\n<p>Open the included <code>countries.html</code> locally to find a two-letter code. The following values illustrate a staging test. Replace the contact address with a channel customers can reach outside the portal.</p>\n<pre><code>IPFLY_BLOCK_COUNTRIES=CA\nIPFLY_BLOCK_MESSAGE=For help, email support@example.com</code></pre>\n<p>Reload the PHP workers after changing their environment. Test a signed-in dashboard visit and a direct ticket link from a matching network. Expect a 403 for covered pages. Repeat from an allowed network. Check sign-in and checkout separately because the hook has a limited page list.</p>\n<h2>Plan for unexpected matches</h2>\n<p>Verify that your trusted proxy restores the visitor IP and that a shared cache cannot reuse a denial across customers. IP location is approximate, and an unavailable lookup allows the request through. Keep WHMCS authentication and permissions in place.</p>\n<p>Clear <code>IPFLY_BLOCK_COUNTRIES</code> and reload the workers to switch off the country rule. Disable the hook before removing its helper files.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#whmcs\">Client Area Blocker</a> · <a href=\"/assets/downloads/ipfly-whmcs-1.0.0.zip\">Download Client Area Blocker ZIP</a></li></ul>",
+    "excerpt": "Install the IPFly ClientAreaPage hook, test which WHMCS pages receive a 403 and keep a way for traveling customers to reach your support team.",
+    "cover_image": "/billing/img-api.php?text=WHMCS&subtitle=Client+area+rules&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "WHMCS",
+        "Client area",
+        "Country blocking",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "WHMCS Client Area Country Rules with IPFly",
+    "seo_desc": "Install the IPFly ClientAreaPage hook, test which WHMCS pages receive a 403 and keep a way for traveling customers to reach your support team.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

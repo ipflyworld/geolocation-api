@@ -1,0 +1,27 @@
+{
+    "id": "631dfa39c605cb6c",
+    "slug": "magento-product-country-state-rules",
+    "views": 0,
+    "title": "How to order country and state rules for a Magento product",
+    "content": "<p>A US product is moving to a regional catalog, but California customers need a separate information page. The same visitor can satisfy both the state and country conditions. The order of the rules determines which page opens.</p>\n<p>IPFly Market for Magento 2.4 intercepts the catalog product view controller. Its scope matters if your storefront also serves product data through GraphQL or REST. Those requests do not run through this controller.</p>\n<h2>Enable the module on staging</h2>\n<p>Merge <code>app/code/IPFly/Market</code> into the project. Use a compatible PHP version with cURL and provide <code>IPFLY_TOKEN</code> to the PHP workers. Enable the module through your deployment process.</p>\n<pre><code>bin/magento module:enable IPFly_Market</code></pre>\n<p>Follow your usual setup upgrade, compilation and cache refresh steps. Exclude the affected URLs from full-page and edge caching while testing.</p>\n<h2>Match the narrow rule first</h2>\n<p>Set <code>IPFLY_ROUTES</code> to an ordered JSON array. Replace product 42 and the two paths with real values in your store.</p>\n<pre><code>[\n  {\"product\":42,\"country\":\"US\",\"state\":\"CA\",\"to\":\"/us/california\"},\n  {\"product\":42,\"country\":\"US\",\"to\":\"/us/catalog\"}\n]</code></pre>\n<p>Here <code>CA</code> is a state within the US. In a country field it would mean Canada. The first matching rule wins. Reversing the two rules would make the state-specific destination unreachable.</p>\n<h2>Check four outcomes</h2>\n<ol><li>Test a California result and expect the California page.</li><li>Try another US state and expect the general US catalog.</li><li>Omit the state from a US result. The country rule can still match.</li><li>Use another country or another product ID and confirm the normal view remains available.</li></ol>\n<p>Allow the 30-second redirect cookie to expire between tests. The string <code>\"403\"</code> is also supported as a destination when a product view must be unavailable. Keep order eligibility checks independent of page routing. An empty rule array disables the behavior.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#magento\">Product Region Rules</a> · <a href=\"/assets/downloads/ipfly-magento-1.0.0.zip\">Download Product Region Rules ZIP</a></li></ul>",
+    "excerpt": "Configure IPFly Market for a Magento product view, put state-specific rules before country defaults and test what happens when region data is unavailable.",
+    "cover_image": "/billing/img-api.php?text=Magento&subtitle=Product+region+rules&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Magento",
+        "Magento 2",
+        "Regional catalog",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Magento 2 Product Rules by Country and State",
+    "seo_desc": "Configure IPFly Market for a Magento product view, put state-specific rules before country defaults and test what happens when region data is unavailable.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

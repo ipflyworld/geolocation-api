@@ -1,0 +1,28 @@
+{
+    "id": "3c6c62564a4e9c07",
+    "slug": "matomo-visit-signals-ip-geolocation",
+    "views": 0,
+    "title": "Which networks drove yesterday’s traffic in Matomo?",
+    "content": "<p>Yesterday’s visits doubled, but conversions hardly moved. Before changing a campaign, look at how the extra visits were distributed. A busy office network, for instance, can account for many sessions from a single stored address.</p>\n<p>IPFly Visit Signals runs from the Matomo console. You choose a site and a UTC day. The command reads visit records, groups them by stored address and counts visits using the time of the last action. It leaves the tracking code alone.</p>\n<h2>Prepare a small report</h2>\n<p>On self-hosted Matomo 5, use a PHP 8.2+ command-line environment with cURL. Copy <code>IPFlyAnalytics</code> into <code>plugins/</code>. Set <code>IPFLY_TOKEN</code> for the user running the command and check that your plan includes any security fields you intend to analyze.</p>\n<p>From the Matomo directory, activate the plugin and run an initial sample. Replace the site ID and date with your own.</p>\n<pre><code>./console plugin:activate IPFlyAnalytics\nphp ./console ipfly:report 1 2026-01-15 --limit=25</code></pre>\n<p>Save the output to a new private JSON file if you need to compare days. Check the process exit status before importing it. A failed lookup stops the report, and a partially written file can distort a comparison.</p>\n<h2>Read the groups before adding them up</h2>\n<p>Suppose one network accounts for 40 visits and five other networks account for two visits each. Counting rows gives every group equal weight. Summing the visits answers a different question about traffic volume. Keep both figures alongside the report’s selection limit.</p>\n<p>The export omits raw IPs. Matomo may already have masked the stored addresses, which can combine unrelated visitors and reduce location precision. Leave that protection enabled. Treat a missing network or VPN field as unknown.</p>\n<h2>Make a fair comparison</h2>\n<p>Use the same site ID, selection limit and UTC boundaries for both days. A session that starts before midnight and finishes after midnight can land on the second day. If the report and your dashboard disagree, check the dashboard time zone before investigating campaign performance.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/analytics#matomo\">Visit Signals</a> · <a href=\"/assets/downloads/ipfly-matomo-1.0.0.zip\">Download Visit Signals ZIP</a></li></ul>\n<p>For file-based web statistics, see <a href=\"/billing/blog-post?slug=awstats-hosts-country-and-proxy-reports\">matching addresses in AWStats</a>.</p>",
+    "excerpt": "Run a private JSON report for one UTC day in self-hosted Matomo. Compare visit counts, network owners and VPN flags while keeping IP masking enabled.",
+    "cover_image": "/billing/img-api.php?text=Matomo&subtitle=Visit+signals+report&color=purple&w=1200&h=630",
+    "category": "Marketing",
+    "tags": [
+        "Matomo",
+        "Web analytics",
+        "ASN",
+        "Reporting",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Matomo IP Geolocation and Visit Signals Report",
+    "seo_desc": "Run a private JSON report for one UTC day in self-hosted Matomo. Compare visit counts, network owners and VPN flags while keeping IP masking enabled.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

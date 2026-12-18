@@ -1,0 +1,9 @@
+{
+  "match": {
+    "indices": "ipfly-hosts-v1",
+    "match_field": "address",
+    "enrich_fields": [
+      "details"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+name: IPFly Visitor Country
+type: module
+description: Provides a request-scoped visitor country service for Drupal code.
+package: IPFly
+core_version_requirement: ^10 || ^11
+version: 1.0.0

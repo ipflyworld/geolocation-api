@@ -1,0 +1,27 @@
+{
+    "id": "c5d474e0a9782c4d",
+    "slug": "zen-cart-country-filter-observer",
+    "views": 0,
+    "title": "Test a Zen Cart country filter across different product types",
+    "content": "<p>A Zen Cart catalog can serve a standard product, a music product and a special offer through different storefront pages. Checking the homepage alone tells you very little about how a regional rule affects links from search results or newsletters.</p>\n<p>The IPFly Storefront Blocker runs as an observer on selected catalog pages. Start by listing the kinds of product links your store actually publishes.</p>\n<h2>Install the observer</h2>\n<p>Use a test copy of Zen Cart 2.x with a compatible PHP 8.1+ runtime and cURL. Copy the contents of the package’s <code>includes/</code> directory into the storefront, preserving the supplied paths. The observer loads automatically. Set <code>IPFLY_TOKEN</code> for the PHP process.</p>\n<p>Open <code>countries.html</code> locally and select a test country. Configure the server environment, then reload the PHP workers.</p>\n<pre><code>IPFLY_BLOCK_COUNTRIES=CA\nIPFLY_BLOCK_MESSAGE=This catalog is unavailable in your region.</code></pre>\n<h2>Build a short regression test</h2>\n<ol><li>Open the category index and a standard product as a guest from a matching network. Check the HTTP status as well as the visible message.</li><li>Follow a direct link to any music or document product your store sells. Check specials and search results separately.</li><li>Repeat with a country outside the list. Confirm that a shopper with an existing cart can reach checkout.</li></ol>\n<p>The filter can return a 403 for a covered page. A missing country or an invalid list leaves the page available. Keep shipping and checkout rules independent of the catalog display.</p>\n<h2>When a rule seems inconsistent</h2>\n<p>Check the client address reaching PHP through the trusted proxy. Then check whether your CDN served a cached product page without contacting the storefront. Purge affected responses after changing rules. Clear the country list and reload workers to stop filtering before removing the observer.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#zencart\">Storefront Blocker</a> · <a href=\"/assets/downloads/ipfly-zencart-1.0.0.zip\">Download Storefront Blocker ZIP</a></li></ul>",
+    "excerpt": "Install the IPFly storefront observer in Zen Cart 2.x and test standard products, specials, search results and checkout as separate customer journeys.",
+    "cover_image": "/billing/img-api.php?text=Zen+Cart&subtitle=Storefront+observer&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Zen Cart",
+        "Zen Cart 2",
+        "Country blocking",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Zen Cart Country Filtering with an IPFly Observer",
+    "seo_desc": "Install the IPFly storefront observer in Zen Cart 2.x and test standard products, specials, search results and checkout as separate customer journeys.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

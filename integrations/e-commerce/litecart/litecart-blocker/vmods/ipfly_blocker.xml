@@ -1,0 +1,45 @@
+<vmod>
+  <name>IPFly Country Blocker</name><version>1.0.0</version><author>IPFly</author>
+  <file name="pages/index.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+  <file name="pages/product.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+  <file name="pages/category.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+  <file name="pages/categories.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+  <file name="pages/manufacturer.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+  <file name="pages/manufacturers.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+  <file name="pages/search.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_blocker.php';
+    if (empty(user::$data["id"]) && $store->blocked()) $store->reject();
+})();
+?>]]></insert></operation></file>
+</vmod>

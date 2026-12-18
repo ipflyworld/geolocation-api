@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": 1,
+  "site": "https://ipfly.world",
+  "platforms": [
+    {
+      "platform": "WordPress",
+      "category": "blog",
+      "task": "Country redirects, conditional shortcodes, local time and visitor maps",
+      "guide": "blog/wordpress/README.md",
+      "article": "articles/wordpress-ip-geolocation-shortcodes-and-visitor-map.json",
+      "preview": "articles/covers/post-wordpress-ip-geolocation-shortcodes-and-visitor-map.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=wordpress-ip-geolocation-shortcodes-and-visitor-map",
+      "tags": [
+        "WordPress",
+        "IP geolocation",
+        "Shortcodes",
+        "Visitor map",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Country Tags",
+          "id": "country-tags",
+          "version": "1.0.0",
+          "source": "blog/wordpress/country-tags",
+          "download": "downloads/ipfly-country-tags-1.0.0.zip",
+          "sha256": "0c3265d18f35980d4005e3aa011ec1ff752778e58090245a2896e4a74c12baa2",
+          "setup": "https://ipfly.world/extensions/blog#country-tags"
+        },
+        {
+          "name": "Location Fields",
+          "id": "location-fields",
+          "version": "1.0.0",
+          "source": "blog/wordpress/location-fields",
+          "download": "downloads/ipfly-location-fields-1.0.0.zip",
+          "sha256": "f47b6a4c262a3303d249eb443b1f2b8e9150e7fe463540a1224cc533f2749180",
+          "setup": "https://ipfly.world/extensions/blog#location-fields"
+        },
+        {
+          "name": "Welcome Message",
+          "id": "welcome-message",
+          "version": "1.0.0",
+          "source": "blog/wordpress/welcome-message",
+          "download": "downloads/ipfly-welcome-message-1.0.0.zip",
+          "sha256": "0a7117207ee651d9d3cb291fd8d7ffac24e19fe23b14ea9647c1b4ee34d1ee86",
+          "setup": "https://ipfly.world/extensions/blog#welcome-message"
+        },
+        {
+          "name": "Local Hello",
+          "id": "hello",
+          "version": "1.0.0",
+          "source": "blog/wordpress/hello",
+          "download": "downloads/ipfly-hello-1.0.0.zip",
+          "sha256": "f35900ac63992ae25ec7362ce08cf901d10b2bffd30eee22be408ab26fb43c69",
+          "setup": "https://ipfly.world/extensions/blog#hello"
+        },
+        {
+          "name": "World Clock",
+          "id": "world-clock",
+          "version": "1.0.0",
+          "source": "blog/wordpress/world-clock",
+          "download": "downloads/ipfly-world-clock-1.0.0.zip",
+          "sha256": "b2c84259b7e001a744f6b8eb3f5f709a5a2090297c77e5d39d6b839a406f533f",
+          "setup": "https://ipfly.world/extensions/blog#world-clock"
+        },
+        {
+          "name": "Country Redirect",
+          "id": "country-redirect",
+          "version": "1.0.0",
+          "source": "blog/wordpress/country-redirect",
+          "download": "downloads/ipfly-country-redirect-1.0.0.zip",
+          "sha256": "b7a4f4aad702f5bfca8606ea75d841c58f312fd7435fd586aeacdc7242f8d885",
+          "setup": "https://ipfly.world/extensions/blog#country-redirect"
+        },
+        {
+          "name": "Country Blocker",
+          "id": "country-blocker",
+          "version": "1.0.0",
+          "source": "blog/wordpress/country-blocker",
+          "download": "downloads/ipfly-country-blocker-1.0.0.zip",
+          "sha256": "1cf113c69b3a5057b6527f8b581f62f0ca97906afcef1209faec27cf36f9c375",
+          "setup": "https://ipfly.world/extensions/blog#country-blocker"
+        },
+        {
+          "name": "Live Visitors",
+          "id": "live-visitors",
+          "version": "1.0.0",
+          "source": "blog/wordpress/live-visitors",
+          "download": "downloads/ipfly-live-visitors-1.0.0.zip",
+          "sha256": "4f06003d20587f498ab56d2d4dcfcbe3db5660b013f809cd60eb3d5b3635adbc",
+          "setup": "https://ipfly.world/extensions/blog#live-visitors"
+        },
+        {
+          "name": "Visitor Map",
+          "id": "visitor-map",
+          "version": "1.0.0",
+          "source": "blog/wordpress/visitor-map",
+          "download": "downloads/ipfly-visitor-map-1.0.0.zip",
+          "sha256": "58079135cf43ec821421dfecc1ba66b35f316e572a960f3fcf9a8a7bcc59cb05",
+          "setup": "https://ipfly.world/extensions/blog#visitor-map"
+        }
+      ]
+    },
+    {
+      "platform": "Drupal",
+      "category": "cms",
+      "task": "Inject a country service into a module or controller",
+      "guide": "cms/drupal/README.md",
+      "article": "articles/drupal-visitor-country-service.json",
+      "preview": "articles/covers/post-drupal-visitor-country-service.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=drupal-visitor-country-service",
+      "tags": [
+        "Drupal",
+        "Drupal 10",
+        "Drupal 11",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Visitor Country",
+          "id": "drupal",
+          "version": "1.0.0",
+          "source": "cms/drupal/drupal",
+          "download": "downloads/ipfly-drupal-1.0.0.zip",
+          "sha256": "5ebbf2dcd6d202fc874a24945eaf08daaf42880e8a15b11c2400a3de275c0a2b",
+          "setup": "https://ipfly.world/extensions/cms#drupal"
+        }
+      ]
+    },
+    {
+      "platform": "Joomla",
+      "category": "cms",
+      "task": "Apply a country redirect to one entry page",
+      "guide": "cms/joomla/README.md",
+      "article": "articles/joomla-country-rules-landing-page.json",
+      "preview": "articles/covers/post-joomla-country-rules-landing-page.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=joomla-country-rules-landing-page",
+      "tags": [
+        "Joomla",
+        "Country redirect",
+        "Joomla 5.4",
+        "Localization",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Country Rules",
+          "id": "joomla",
+          "version": "1.0.0",
+          "source": "cms/joomla/joomla",
+          "download": "downloads/ipfly-joomla-1.0.0.zip",
+          "sha256": "1eaadccbd200237cdb7e348197ca2186598e05413d1a782b7924b68b55634cf3",
+          "setup": "https://ipfly.world/extensions/cms#joomla"
+        }
+      ]
+    },
+    {
+      "platform": "Wix",
+      "category": "cms",
+      "task": "Offer a store suggestion with Wix Velo and a backend function",
+      "guide": "cms/wix/README.md",
+      "article": "articles/wix-velo-regional-store-suggestion.json",
+      "preview": "articles/covers/post-wix-velo-regional-store-suggestion.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=wix-velo-regional-store-suggestion",
+      "tags": [
+        "Wix",
+        "Velo",
+        "Wix Stores",
+        "Country detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Wix Velo Store Suggestion",
+          "id": "wix-velo",
+          "version": "1.0.0",
+          "source": "cms/wix/wix-velo",
+          "download": "downloads/ipfly-wix-velo-1.0.0.zip",
+          "sha256": "f25fd158922079c8d5818272d623ddee4def5f91c1a39a2d0440dd8607fa4640",
+          "setup": "https://ipfly.world/extensions/cms#wix"
+        }
+      ]
+    },
+    {
+      "platform": "AWStats",
+      "category": "analytics",
+      "task": "Match log hosts against local country and proxy snapshots",
+      "guide": "analytics/awstats/README.md",
+      "article": "articles/awstats-hosts-country-and-proxy-reports.json",
+      "preview": "articles/covers/post-awstats-hosts-country-and-proxy-reports.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=awstats-hosts-country-and-proxy-reports",
+      "tags": [
+        "AWStats",
+        "Access logs",
+        "IP geolocation",
+        "Proxy signals",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Host Locations",
+          "id": "awstats-geo",
+          "version": "1.0.0",
+          "source": "analytics/awstats/awstats-geo",
+          "download": "downloads/ipfly-awstats-geo-1.0.0.zip",
+          "sha256": "ab50bca83fcbff46f1b459f645aa1eb0bfc95c46c517f4e84854abdcf5da78e2",
+          "setup": "https://ipfly.world/extensions/analytics#awstats-geo"
+        },
+        {
+          "name": "Host Signals",
+          "id": "awstats-security",
+          "version": "1.0.0",
+          "source": "analytics/awstats/awstats-security",
+          "download": "downloads/ipfly-awstats-security-1.0.0.zip",
+          "sha256": "c84807c6c6f11dcacfe3dd2779215670f8b85ad81c5c6a04adbf979d44dcc2c2",
+          "setup": "https://ipfly.world/extensions/analytics#awstats-security"
+        }
+      ]
+    },
+    {
+      "platform": "Elasticsearch",
+      "category": "analytics",
+      "task": "Build an IP lookup index for a local ingest pipeline",
+      "guide": "analytics/elasticsearch/README.md",
+      "article": "articles/elasticsearch-ip-enrichment-local-index.json",
+      "preview": "articles/covers/post-elasticsearch-ip-enrichment-local-index.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=elasticsearch-ip-enrichment-local-index",
+      "tags": [
+        "Elasticsearch",
+        "Elasticsearch ingest",
+        "Geo point",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "IP Enrichment",
+          "id": "elasticsearch",
+          "version": "1.0.0",
+          "source": "analytics/elasticsearch/elasticsearch",
+          "download": "downloads/ipfly-elasticsearch-1.0.0.zip",
+          "sha256": "e98a5583e9a77996c4090c050e4a20eed6c294014424afa1fd3e3f829297c1f4",
+          "setup": "https://ipfly.world/extensions/analytics#elasticsearch"
+        }
+      ]
+    },
+    {
+      "platform": "Logstash",
+      "category": "analytics",
+      "task": "Enrich events and track missing or throttled results",
+      "guide": "analytics/logstash/README.md",
+      "article": "articles/logstash-ip-geolocation-and-security-filters.json",
+      "preview": "articles/covers/post-logstash-ip-geolocation-and-security-filters.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=logstash-ip-geolocation-and-security-filters",
+      "tags": [
+        "Logstash",
+        "Log processing",
+        "IP geolocation",
+        "VPN",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Event Locations",
+          "id": "logstash-geo",
+          "version": "1.0.0",
+          "source": "analytics/logstash/logstash-geo",
+          "download": "downloads/ipfly-logstash-geo-1.0.0.zip",
+          "sha256": "a930ba6e3a6235cdfeb507d02e03f2c11923686042e2e515a07828907fc864ea",
+          "setup": "https://ipfly.world/extensions/analytics#logstash-geo"
+        },
+        {
+          "name": "Event Signals",
+          "id": "logstash-security",
+          "version": "1.0.0",
+          "source": "analytics/logstash/logstash-security",
+          "download": "downloads/ipfly-logstash-security-1.0.0.zip",
+          "sha256": "7dfbd6a8d0b361e9aaadef494e90729fa19d259e483329ed4ac7ab8b119cae4f",
+          "setup": "https://ipfly.world/extensions/analytics#logstash-security"
+        }
+      ]
+    },
+    {
+      "platform": "Matomo",
+      "category": "analytics",
+      "task": "Compare networks and visit counts in a daily CLI report",
+      "guide": "analytics/matomo/README.md",
+      "article": "articles/matomo-visit-signals-ip-geolocation.json",
+      "preview": "articles/covers/post-matomo-visit-signals-ip-geolocation.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=matomo-visit-signals-ip-geolocation",
+      "tags": [
+        "Matomo",
+        "Web analytics",
+        "ASN",
+        "Reporting",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Visit Signals",
+          "id": "matomo",
+          "version": "1.0.0",
+          "source": "analytics/matomo/matomo",
+          "download": "downloads/ipfly-matomo-1.0.0.zip",
+          "sha256": "830ad6ec1a791f1bbae4a50cc7d21dd708ccb9caae2bcd82d9eb607a42d7b0b8",
+          "setup": "https://ipfly.world/extensions/analytics#matomo"
+        }
+      ]
+    },
+    {
+      "platform": "CakePHP",
+      "category": "framework",
+      "task": "Choose a support directory with controller components",
+      "guide": "framework/cakephp/README.md",
+      "article": "articles/cakephp-visitor-country-controller-components.json",
+      "preview": "articles/covers/post-cakephp-visitor-country-controller-components.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=cakephp-visitor-country-controller-components",
+      "tags": [
+        "CakePHP",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "CakePHP Geolocation",
+          "id": "cakephp-geo",
+          "version": "1.0.0",
+          "source": "framework/cakephp/cakephp-geo",
+          "download": "downloads/ipfly-cakephp-geo-1.0.0.zip",
+          "sha256": "3b01aa9a41f13abef2087f84c7938247baa4173aa7ddad79426e77c21cea5760",
+          "setup": "https://ipfly.world/extensions/framework#cakephp-geo"
+        },
+        {
+          "name": "CakePHP Security",
+          "id": "cakephp-security",
+          "version": "1.0.0",
+          "source": "framework/cakephp/cakephp-security",
+          "download": "downloads/ipfly-cakephp-security-1.0.0.zip",
+          "sha256": "8f27edf3fd8860cbd57a5bd1baa4f91f6fbe9202c4843bfeeb7ca5ed8b78fa1e",
+          "setup": "https://ipfly.world/extensions/framework#cakephp-security"
+        }
+      ]
+    },
+    {
+      "platform": "CodeIgniter",
+      "category": "framework",
+      "task": "Center a store finder with latitude and longitude",
+      "guide": "framework/codeigniter/README.md",
+      "article": "articles/codeigniter-4-store-finder-ip-location.json",
+      "preview": "articles/covers/post-codeigniter-4-store-finder-ip-location.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=codeigniter-4-store-finder-ip-location",
+      "tags": [
+        "CodeIgniter",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "CodeIgniter Geolocation",
+          "id": "codeigniter-geo",
+          "version": "1.0.0",
+          "source": "framework/codeigniter/codeigniter-geo",
+          "download": "downloads/ipfly-codeigniter-geo-1.0.0.zip",
+          "sha256": "4abd71eca760555a2470c659b2de556f010bdcad40ba22a5f5f936bcc3c53ebf",
+          "setup": "https://ipfly.world/extensions/framework#codeigniter-geo"
+        },
+        {
+          "name": "CodeIgniter Security",
+          "id": "codeigniter-security",
+          "version": "1.0.0",
+          "source": "framework/codeigniter/codeigniter-security",
+          "download": "downloads/ipfly-codeigniter-security-1.0.0.zip",
+          "sha256": "c86d9921b41be6fb3daa34b3668bf6b3d0399c2498ada3f67bf2ef8c6b280ae9",
+          "setup": "https://ipfly.world/extensions/framework#codeigniter-security"
+        }
+      ]
+    },
+    {
+      "platform": "FastAPI",
+      "category": "framework",
+      "task": "Scope IP geolocation middleware to selected routes",
+      "guide": "framework/fastapi/README.md",
+      "article": "articles/fastapi-ip-geolocation-request-state.json",
+      "preview": "articles/covers/post-fastapi-ip-geolocation-request-state.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=fastapi-ip-geolocation-request-state",
+      "tags": [
+        "FastAPI",
+        "Python",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "FastAPI Geolocation",
+          "id": "fastapi-geo",
+          "version": "1.0.0",
+          "source": "framework/fastapi/fastapi-geo",
+          "download": "downloads/ipfly-fastapi-geo-1.0.0.zip",
+          "sha256": "23d3fa419bac57bf26062bac3dcefe21dac9c4de962fb95d2f24751c2c1f13bf",
+          "setup": "https://ipfly.world/extensions/framework#fastapi-geo"
+        },
+        {
+          "name": "FastAPI Security",
+          "id": "fastapi-security",
+          "version": "1.0.0",
+          "source": "framework/fastapi/fastapi-security",
+          "download": "downloads/ipfly-fastapi-security-1.0.0.zip",
+          "sha256": "965fe94ceaa41e8a5a827f3d34bd823a5e4db4e88dcd0eb668a54f64ce368829",
+          "setup": "https://ipfly.world/extensions/framework#fastapi-security"
+        }
+      ]
+    },
+    {
+      "platform": "Flask",
+      "category": "framework",
+      "task": "Show regional messages in Jinja using Flask’s request context",
+      "guide": "framework/flask/README.md",
+      "article": "articles/flask-geolocation-jinja-request-context.json",
+      "preview": "articles/covers/post-flask-geolocation-jinja-request-context.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=flask-geolocation-jinja-request-context",
+      "tags": [
+        "Flask",
+        "Python",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Flask Geolocation",
+          "id": "flask-geo",
+          "version": "1.0.0",
+          "source": "framework/flask/flask-geo",
+          "download": "downloads/ipfly-flask-geo-1.0.0.zip",
+          "sha256": "06b64990874b3fd2c0f079da507ce3d31fae44194df01113c4ca641f5bcc0a4f",
+          "setup": "https://ipfly.world/extensions/framework#flask-geo"
+        },
+        {
+          "name": "Flask Security",
+          "id": "flask-security",
+          "version": "1.0.0",
+          "source": "framework/flask/flask-security",
+          "download": "downloads/ipfly-flask-security-1.0.0.zip",
+          "sha256": "67fbf1bb737d8ff1c27892b34e5447542fa90530eb27eaebea0609bd28ae6365",
+          "setup": "https://ipfly.world/extensions/framework#flask-security"
+        }
+      ]
+    },
+    {
+      "platform": "Laravel",
+      "category": "framework",
+      "task": "Suggest a currency without overriding the customer’s choice",
+      "guide": "framework/laravel/README.md",
+      "article": "articles/laravel-currency-country-ip-geolocation.json",
+      "preview": "articles/covers/post-laravel-currency-country-ip-geolocation.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=laravel-currency-country-ip-geolocation",
+      "tags": [
+        "Laravel",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Laravel Geolocation",
+          "id": "laravel-geo",
+          "version": "1.0.0",
+          "source": "framework/laravel/laravel-geo",
+          "download": "downloads/ipfly-laravel-geo-1.0.0.zip",
+          "sha256": "46ef16498ca5b45b2aed226ae2110d68bbc20d56b73b59dde96326b917fe2fe0",
+          "setup": "https://ipfly.world/extensions/framework#laravel-geo"
+        },
+        {
+          "name": "Laravel Security",
+          "id": "laravel-security",
+          "version": "1.0.0",
+          "source": "framework/laravel/laravel-security",
+          "download": "downloads/ipfly-laravel-security-1.0.0.zip",
+          "sha256": "fa367a436447420f8f2205b1c4236bef646b8a29aa8c25e00943eeb3f74cecf3",
+          "setup": "https://ipfly.world/extensions/framework#laravel-security"
+        }
+      ]
+    },
+    {
+      "platform": "Ruby on Rails",
+      "category": "framework",
+      "task": "Reuse country results across a controller and its views",
+      "guide": "framework/rails/README.md",
+      "article": "articles/rails-request-scoped-ip-geolocation.json",
+      "preview": "articles/covers/post-rails-request-scoped-ip-geolocation.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=rails-request-scoped-ip-geolocation",
+      "tags": [
+        "Ruby on Rails",
+        "Ruby",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Ruby on Rails Geolocation",
+          "id": "rails-geo",
+          "version": "1.0.0",
+          "source": "framework/rails/rails-geo",
+          "download": "downloads/ipfly-rails-geo-1.0.0.zip",
+          "sha256": "b2b0f60599915972b35a4e492dc1d42a33cbc2c6e3eefafcc14e3d70aae335dc",
+          "setup": "https://ipfly.world/extensions/framework#rails-geo"
+        },
+        {
+          "name": "Ruby on Rails Security",
+          "id": "rails-security",
+          "version": "1.0.0",
+          "source": "framework/rails/rails-security",
+          "download": "downloads/ipfly-rails-security-1.0.0.zip",
+          "sha256": "72a506b7ba37e26b88b6f0b360c9d1bc1a238c1d7e1247a3710d14cfa1b54127",
+          "setup": "https://ipfly.world/extensions/framework#rails-security"
+        }
+      ]
+    },
+    {
+      "platform": "Yii",
+      "category": "framework",
+      "task": "Register separate geolocation and network signal components",
+      "guide": "framework/yii/README.md",
+      "article": "articles/yii2-geolocation-application-components.json",
+      "preview": "articles/covers/post-yii2-geolocation-application-components.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=yii2-geolocation-application-components",
+      "tags": [
+        "Yii",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Yii Geolocation",
+          "id": "yii-geo",
+          "version": "1.0.0",
+          "source": "framework/yii/yii-geo",
+          "download": "downloads/ipfly-yii-geo-1.0.0.zip",
+          "sha256": "867ca1f031e9f8adfcb76376a859e83fd91c29f2b7fbb629ae31fbcd8dff0cc6",
+          "setup": "https://ipfly.world/extensions/framework#yii-geo"
+        },
+        {
+          "name": "Yii Security",
+          "id": "yii-security",
+          "version": "1.0.0",
+          "source": "framework/yii/yii-security",
+          "download": "downloads/ipfly-yii-security-1.0.0.zip",
+          "sha256": "2bb4084020a13ef144b06191b4dfed4ea2306e8a75e934563d61929c576b8a25",
+          "setup": "https://ipfly.world/extensions/framework#yii-security"
+        }
+      ]
+    },
+    {
+      "platform": "CubeCart",
+      "category": "e-commerce",
+      "task": "Send unavailable catalog traffic to a regional information page",
+      "guide": "e-commerce/cubecart/README.md",
+      "article": "articles/cubecart-country-access-information-page.json",
+      "preview": "articles/covers/post-cubecart-country-access-information-page.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=cubecart-country-access-information-page",
+      "tags": [
+        "CubeCart",
+        "CubeCart 6",
+        "Country rules",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Catalog Access",
+          "id": "cubecart",
+          "version": "1.0.0",
+          "source": "e-commerce/cubecart/cubecart",
+          "download": "downloads/ipfly-cubecart-1.0.0.zip",
+          "sha256": "eb3cf3cd5bb859280e78e276d94fc6276616cd366d35ad733886aea5eeb497ba",
+          "setup": "https://ipfly.world/extensions/e-commerce#cubecart"
+        }
+      ]
+    },
+    {
+      "platform": "LiteCart",
+      "category": "e-commerce",
+      "task": "Display visitor location or preview offline geo zone imports",
+      "guide": "e-commerce/litecart/README.md",
+      "article": "articles/litecart-geolocation-country-rules-and-zones.json",
+      "preview": "articles/covers/post-litecart-geolocation-country-rules-and-zones.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=litecart-geolocation-country-rules-and-zones",
+      "tags": [
+        "LiteCart",
+        "LiteCart vMod",
+        "Geo zones",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Visitor Location",
+          "id": "litecart-location",
+          "version": "1.0.0",
+          "source": "e-commerce/litecart/litecart-location",
+          "download": "downloads/ipfly-litecart-location-1.0.0.zip",
+          "sha256": "0e581dbed3f32a576246d2c2c74445724b4415e46022cfb4e5073aba8d76799f",
+          "setup": "https://ipfly.world/extensions/e-commerce#litecart-location"
+        },
+        {
+          "name": "Storefront Blocker",
+          "id": "litecart-blocker",
+          "version": "1.0.0",
+          "source": "e-commerce/litecart/litecart-blocker",
+          "download": "downloads/ipfly-litecart-blocker-1.0.0.zip",
+          "sha256": "0c16cf3300c6c9597197e86a03bcc9c4011f1aae235108bc0b19827163ebd346",
+          "setup": "https://ipfly.world/extensions/e-commerce#litecart-blocker"
+        },
+        {
+          "name": "Continent Geo Zones",
+          "id": "litecart-continents",
+          "version": "1.0.0",
+          "source": "e-commerce/litecart/litecart-continents",
+          "download": "downloads/ipfly-litecart-continents-1.0.0.zip",
+          "sha256": "a62d486eb8891e3917b278265c85b3ad99fa80f93b02470c59c783fba663ad5f",
+          "setup": "https://ipfly.world/extensions/e-commerce#litecart-continents"
+        },
+        {
+          "name": "World Subdivisions",
+          "id": "litecart-zones",
+          "version": "1.0.0",
+          "source": "e-commerce/litecart/litecart-zones",
+          "download": "downloads/ipfly-litecart-zones-1.0.0.zip",
+          "sha256": "afab528a29104285b93a1c2d3627922e145ee8390b0df9d722d391107a386a8a",
+          "setup": "https://ipfly.world/extensions/e-commerce#litecart-zones"
+        }
+      ]
+    },
+    {
+      "platform": "Magento",
+      "category": "e-commerce",
+      "task": "Match a product against ordered country and state rules",
+      "guide": "e-commerce/magento/README.md",
+      "article": "articles/magento-product-country-state-rules.json",
+      "preview": "articles/covers/post-magento-product-country-state-rules.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=magento-product-country-state-rules",
+      "tags": [
+        "Magento",
+        "Magento 2",
+        "Regional catalog",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Product Region Rules",
+          "id": "magento",
+          "version": "1.0.0",
+          "source": "e-commerce/magento/magento",
+          "download": "downloads/ipfly-magento-1.0.0.zip",
+          "sha256": "b76cc4f3f228a9d01ca995088798c1c04f6a70f4e9ef97f36b83247514a9ddf6",
+          "setup": "https://ipfly.world/extensions/e-commerce#magento"
+        }
+      ]
+    },
+    {
+      "platform": "OpenCart",
+      "category": "e-commerce",
+      "task": "Redirect one product to a local collection with OCMOD",
+      "guide": "e-commerce/opencart/README.md",
+      "article": "articles/opencart-product-country-redirect.json",
+      "preview": "articles/covers/post-opencart-product-country-redirect.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=opencart-product-country-redirect",
+      "tags": [
+        "OpenCart",
+        "OCMOD",
+        "Country redirect",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Product Redirect",
+          "id": "opencart",
+          "version": "1.0.0",
+          "source": "e-commerce/opencart/opencart",
+          "download": "downloads/ipfly-opencart-1.0.0.ocmod.zip",
+          "sha256": "3825c125b9bcad36cc9b99c242af5d71560843243ac9287f6e10028b4c6938cb",
+          "setup": "https://ipfly.world/extensions/e-commerce#opencart"
+        }
+      ]
+    },
+    {
+      "platform": "PrestaShop",
+      "category": "e-commerce",
+      "task": "Apply regional rules to storefront catalog pages",
+      "guide": "e-commerce/prestashop/README.md",
+      "article": "articles/prestashop-catalog-country-filter.json",
+      "preview": "articles/covers/post-prestashop-catalog-country-filter.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=prestashop-catalog-country-filter",
+      "tags": [
+        "PrestaShop",
+        "PrestaShop 8",
+        "PrestaShop 9",
+        "Country rules",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Catalog Blocker",
+          "id": "prestashop",
+          "version": "1.0.0",
+          "source": "e-commerce/prestashop/prestashop",
+          "download": "downloads/ipfly-prestashop-1.0.0.zip",
+          "sha256": "a9710d1d5e72c195e5ff7c6555667fe9d23bc53c0e5723174d04e3953b9540af",
+          "setup": "https://ipfly.world/extensions/e-commerce#prestashop"
+        }
+      ]
+    },
+    {
+      "platform": "Shopify",
+      "category": "e-commerce",
+      "task": "Suggest a regional store with Liquid and a signed app proxy",
+      "guide": "e-commerce/shopify/README.md",
+      "article": "articles/shopify-app-proxy-store-router.json",
+      "preview": "articles/covers/post-shopify-app-proxy-store-router.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=shopify-app-proxy-store-router",
+      "tags": [
+        "Shopify",
+        "Shopify Markets",
+        "Liquid",
+        "App proxy",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Regional Store Router",
+          "id": "shopify",
+          "version": "1.0.0",
+          "source": "e-commerce/shopify/shopify",
+          "download": "downloads/ipfly-shopify-1.0.0.zip",
+          "sha256": "31050b47e50ab5159ab1f98f05833e189b47c4aa13cc54296368c34a2125d7ce",
+          "setup": "https://ipfly.world/extensions/e-commerce#shopify"
+        }
+      ]
+    },
+    {
+      "platform": "WHMCS",
+      "category": "e-commerce",
+      "task": "Test country rules on client area and ticket pages",
+      "guide": "e-commerce/whmcs/README.md",
+      "article": "articles/whmcs-client-area-country-rules.json",
+      "preview": "articles/covers/post-whmcs-client-area-country-rules.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=whmcs-client-area-country-rules",
+      "tags": [
+        "WHMCS",
+        "Client area",
+        "Country blocking",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Client Area Blocker",
+          "id": "whmcs",
+          "version": "1.0.0",
+          "source": "e-commerce/whmcs/whmcs",
+          "download": "downloads/ipfly-whmcs-1.0.0.zip",
+          "sha256": "b0a7abc1643f42f5446175fa2654bb5183db827e02739a9d6be1afe9e35d1c89",
+          "setup": "https://ipfly.world/extensions/e-commerce#whmcs"
+        }
+      ]
+    },
+    {
+      "platform": "Zen Cart",
+      "category": "e-commerce",
+      "task": "Filter catalog pages through a storefront observer",
+      "guide": "e-commerce/zen-cart/README.md",
+      "article": "articles/zen-cart-country-filter-observer.json",
+      "preview": "articles/covers/post-zen-cart-country-filter-observer.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=zen-cart-country-filter-observer",
+      "tags": [
+        "Zen Cart",
+        "Zen Cart 2",
+        "Country blocking",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Storefront Blocker",
+          "id": "zencart",
+          "version": "1.0.0",
+          "source": "e-commerce/zen-cart/zencart",
+          "download": "downloads/ipfly-zencart-1.0.0.zip",
+          "sha256": "022877f0a7f99f63e24fcf4a7899afbb3a4e859eade9798cb6f71d0c499ad179",
+          "setup": "https://ipfly.world/extensions/e-commerce#zencart"
+        }
+      ]
+    },
+    {
+      "platform": "Chrome",
+      "category": "others",
+      "task": "Check a site’s network using Google Public DNS",
+      "guide": "others/chrome/README.md",
+      "article": "articles/chrome-website-ip-public-dns.json",
+      "preview": "articles/covers/post-chrome-website-ip-public-dns.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=chrome-website-ip-public-dns",
+      "tags": [
+        "Chrome",
+        "Chrome extension",
+        "Public DNS",
+        "CDN",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Site Location",
+          "id": "chrome",
+          "version": "1.0.0",
+          "source": "others/chrome/chrome",
+          "download": "downloads/ipfly-chrome-1.0.0.zip",
+          "sha256": "90f272c70e277e8f17173777ded7ede8963e4a99bcbbcb358a6f8a0a7ce7f58d",
+          "setup": "https://ipfly.world/extensions/others#chrome"
+        }
+      ]
+    },
+    {
+      "platform": "Firefox",
+      "category": "others",
+      "task": "Resolve a public hostname through the Firefox DNS API",
+      "guide": "others/firefox/README.md",
+      "article": "articles/firefox-website-ip-location-addon.json",
+      "preview": "articles/covers/post-firefox-website-ip-location-addon.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=firefox-website-ip-location-addon",
+      "tags": [
+        "Firefox",
+        "DNS",
+        "Browser extension",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Site Location",
+          "id": "firefox",
+          "version": "1.0.0",
+          "source": "others/firefox/firefox",
+          "download": "downloads/ipfly-firefox-1.0.0.zip",
+          "sha256": "a8d0c7072b00f1c92076b906a3c66cc3a4819f32813913175630285112fb2511",
+          "setup": "https://ipfly.world/extensions/others#firefox"
+        }
+      ]
+    },
+    {
+      "platform": "Microsoft Excel",
+      "category": "others",
+      "task": "Create a location worksheet or convert IPv4 values to decimals",
+      "guide": "others/excel/README.md",
+      "article": "articles/excel-ip-geolocation-and-ipv4-conversion.json",
+      "preview": "articles/covers/post-excel-ip-geolocation-and-ipv4-conversion.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=excel-ip-geolocation-and-ipv4-conversion",
+      "tags": [
+        "Microsoft Excel",
+        "Excel add-ins",
+        "IPv4",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "IP Geolocation",
+          "id": "excel-geo",
+          "version": "1.0.0",
+          "source": "others/excel/excel-geo",
+          "download": "downloads/ipfly-excel-geo-1.0.0.zip",
+          "sha256": "b3bda63f700581a417dc53a06a1e76cb4762f27c91fa5cadafa9a7789e31138e",
+          "setup": "https://ipfly.world/extensions/others#excel-geo"
+        },
+        {
+          "name": "IPv4 Converter",
+          "id": "excel-convert",
+          "version": "1.0.0",
+          "source": "others/excel/excel-convert",
+          "download": "downloads/ipfly-excel-convert-1.0.0.zip",
+          "sha256": "8ae06ab5d7d481004bad0b14902907ac0fd07f705675ff36aee68dadfef78424",
+          "setup": "https://ipfly.world/extensions/others#excel-convert"
+        }
+      ]
+    },
+    {
+      "platform": "Nmap",
+      "category": "others",
+      "task": "Join a saved XML inventory with IPFly JSON offline",
+      "guide": "others/nmap/README.md",
+      "article": "articles/nmap-xml-inventory-ipfly-json-offline.json",
+      "preview": "articles/covers/post-nmap-xml-inventory-ipfly-json-offline.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=nmap-xml-inventory-ipfly-json-offline",
+      "tags": [
+        "Nmap",
+        "Inventory",
+        "XML",
+        "JSON",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Inventory Locations",
+          "id": "nmap-geo",
+          "version": "1.0.0",
+          "source": "others/nmap/nmap-geo",
+          "download": "downloads/ipfly-nmap-geo-1.0.0.zip",
+          "sha256": "298950393ee7b7607820dd92432b7a8ed916a9e013c9394f5985fbafb394dab4",
+          "setup": "https://ipfly.world/extensions/others#nmap-geo"
+        },
+        {
+          "name": "Inventory Security",
+          "id": "nmap-security",
+          "version": "1.0.0",
+          "source": "others/nmap/nmap-security",
+          "download": "downloads/ipfly-nmap-security-1.0.0.zip",
+          "sha256": "98f2c4e2fe78cb92fe094bd1e08188b0cd75c589f8457b559e531a1a5597936f",
+          "setup": "https://ipfly.world/extensions/others#nmap-security"
+        }
+      ]
+    },
+    {
+      "platform": "Pipedream",
+      "category": "others",
+      "task": "Route workflow events with Node.js location and security steps",
+      "guide": "others/pipedream/README.md",
+      "article": "articles/pipedream-ip-geolocation-security-steps.json",
+      "preview": "articles/covers/post-pipedream-ip-geolocation-security-steps.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=pipedream-ip-geolocation-security-steps",
+      "tags": [
+        "Pipedream",
+        "Node.js",
+        "Workflow automation",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Location Step",
+          "id": "pipedream-geo",
+          "version": "1.0.0",
+          "source": "others/pipedream/pipedream-geo",
+          "download": "downloads/ipfly-pipedream-geo-1.0.0.zip",
+          "sha256": "9c4e1469b75254245d564cd87f9bec8cac67e08696ded582919d273ec4254cf0",
+          "setup": "https://ipfly.world/extensions/others#pipedream-geo"
+        },
+        {
+          "name": "Security Step",
+          "id": "pipedream-security",
+          "version": "1.0.0",
+          "source": "others/pipedream/pipedream-security",
+          "download": "downloads/ipfly-pipedream-security-1.0.0.zip",
+          "sha256": "d076fc227095c27a452bd718f5051689326dc66612e16c02f37600d5624e99bf",
+          "setup": "https://ipfly.world/extensions/others#pipedream-security"
+        }
+      ]
+    },
+    {
+      "platform": "Slack",
+      "category": "others",
+      "task": "Reply to an IP lookup slash command in private",
+      "guide": "others/slack/README.md",
+      "article": "articles/slack-ip-lookup-slash-command.json",
+      "preview": "articles/covers/post-slack-ip-lookup-slash-command.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=slack-ip-lookup-slash-command",
+      "tags": [
+        "Slack",
+        "Slack app",
+        "PHP",
+        "Workflow automation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "IP Lookup",
+          "id": "slack",
+          "version": "1.0.0",
+          "source": "others/slack/slack",
+          "download": "downloads/ipfly-slack-1.0.0.zip",
+          "sha256": "989326a95e68613dd1851c7eb5bb8d8c408252601496c93d39c260f04d392d25",
+          "setup": "https://ipfly.world/extensions/others#slack"
+        }
+      ]
+    },
+    {
+      "platform": "Vinyl Cache",
+      "category": "others",
+      "task": "Generate VCL request headers from saved IP data",
+      "guide": "others/vinyl-cache/README.md",
+      "article": "articles/vinyl-cache-ipfly-vcl-request-headers.json",
+      "preview": "articles/covers/post-vinyl-cache-ipfly-vcl-request-headers.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=vinyl-cache-ipfly-vcl-request-headers",
+      "tags": [
+        "Vinyl Cache",
+        "VCL",
+        "HTTP caching",
+        "IP geolocation",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Country Headers",
+          "id": "vinyl-geo",
+          "version": "1.0.0",
+          "source": "others/vinyl-cache/vinyl-geo",
+          "download": "downloads/ipfly-vinyl-geo-1.0.0.zip",
+          "sha256": "8c3600779bffe5329c8cdf9d93933733e80f4cb17bc0835a7c2294c95d292f2f",
+          "setup": "https://ipfly.world/extensions/others#vinyl-geo"
+        },
+        {
+          "name": "Security Headers",
+          "id": "vinyl-security",
+          "version": "1.0.0",
+          "source": "others/vinyl-cache/vinyl-security",
+          "download": "downloads/ipfly-vinyl-security-1.0.0.zip",
+          "sha256": "4da44bc3f29ff9dd9c5c0d917f41410c9cf383763ebfafde7a830abbe17faebc",
+          "setup": "https://ipfly.world/extensions/others#vinyl-security"
+        }
+      ]
+    },
+    {
+      "platform": "Zapier",
+      "category": "others",
+      "task": "Add a public IP search to a private Zapier integration",
+      "guide": "others/zapier/README.md",
+      "article": "articles/zapier-private-ip-location-search.json",
+      "preview": "articles/covers/post-zapier-private-ip-location-search.png",
+      "url": "https://ipfly.world/billing/blog-post?slug=zapier-private-ip-location-search",
+      "tags": [
+        "Zapier",
+        "Zapier CLI",
+        "Workflow automation",
+        "IP lookup",
+        "IPFly"
+      ],
+      "packages": [
+        {
+          "name": "Find IP Location",
+          "id": "zapier",
+          "version": "1.0.0",
+          "source": "others/zapier/zapier",
+          "download": "downloads/ipfly-zapier-1.0.0.zip",
+          "sha256": "b8d44866ee079cc9af15624d5604954fe99f3a99bf2057521b49c8e59c332564",
+          "setup": "https://ipfly.world/extensions/others#zapier"
+        }
+      ]
+    }
+  ]
+}

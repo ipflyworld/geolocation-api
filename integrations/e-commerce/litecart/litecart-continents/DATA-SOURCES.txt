@@ -1,0 +1,11 @@
+Country and subdivision data adapted from Debian iso-codes via pycountry 26.2.16.
+https://pypi.org/project/pycountry/26.2.16/
+https://salsa.debian.org/iso-codes-team/iso-codes
+Copyright ISO codes contributors. Data licensed under LGPL-2.1, included.
+Country codes, subdivision names and types are repackaged as editable data.
+The IPFly software license does not replace the geographic data licenses.
+Continent assignments adapted from GeoNames countryInfo.txt.
+https://download.geonames.org/export/dump/countryInfo.txt
+Attribution to GeoNames, licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Matched by ISO country code and expanded the seven continent abbreviations.

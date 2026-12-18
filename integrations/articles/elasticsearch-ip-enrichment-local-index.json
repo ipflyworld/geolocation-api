@@ -1,0 +1,28 @@
+{
+    "id": "c0f804816887a09f",
+    "slug": "elasticsearch-ip-enrichment-local-index",
+    "views": 0,
+    "title": "Enrich Elasticsearch documents from a local IP lookup index",
+    "content": "<p>When the same addresses recur in thousands of events, looking up each document individually can make ingestion depend on an external service. The IPFly Elasticsearch kit separates the two jobs. A preparation script builds a snapshot, then Elasticsearch matches incoming documents against a local index.</p>\n<p>The tradeoff is freshness. An address first seen after the snapshot was built stays unmatched until the next refresh. Test this behavior before attaching the pipeline to a production writer.</p>\n<h2>Prepare a small input file</h2>\n<p>Create <code>hosts.txt</code> with one authorized public IP per line. Use Python 3.13+ with <code>IPFLY_TOKEN</code> in the process environment. Store the input and output outside the web root.</p>\n<pre><code>python3 prepare.py hosts.txt hosts.ndjson --limit 25</code></pre>\n<p>The output is a bulk import file. Keep the original line structure intact. The IPFly key belongs to the preparation step. The cluster operations in the README use a separate Elasticsearch credential.</p>\n<h2>Build the lookup in order</h2>\n<ol><li>Use <code>index.json</code> to create the <code>ipfly-hosts-v1</code> lookup index in a test cluster that supports enrich policies.</li><li>Import <code>hosts.ndjson</code> through the bulk API. Check individual item results and confirm the imported documents are searchable.</li><li>Create <code>ipfly-hosts-v1</code> from <code>policy.json</code> and execute the policy.</li><li>Install <code>pipeline.json</code> as <code>ipfly-v1</code>. Use the supplied <code>simulate.json</code> with a known address from your input file.</li></ol>\n<h2>Run two simulations</h2>\n<p>Use one document with a matching <code>source.ip</code> and another with an address you omitted. Inspect the first document’s <code>ipfly</code> fields. The second should pass through unchanged. Also try an event with a preexisting non-null <code>ipfly</code> value to verify that it survives.</p>\n<p>If the dashboard needs a map, define <code>ipfly.details.location</code> as <code>geo_point</code> in the destination mapping before indexing those documents. A successful simulation alone does not test that mapping.</p>\n<h2>Refresh without interrupting ingestion</h2>\n<p>After updating the lookup data, execute the enrich policy again. For a larger change, build a new version of the index, policy and pipeline. Switch one test writer first and compare match coverage before moving the rest.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/analytics#elasticsearch\">IP Enrichment</a> · <a href=\"/assets/downloads/ipfly-elasticsearch-1.0.0.zip\">Download IP Enrichment ZIP</a></li></ul>\n<p>If you need lookups earlier in the pipeline, compare <a href=\"/billing/blog-post?slug=logstash-ip-geolocation-and-security-filters\">IPFly’s Logstash filters</a>.</p>",
+    "excerpt": "Prepare a small IPFly bulk file, execute an Elasticsearch enrich policy and test the ingest pipeline with matching and missing source IPs.",
+    "cover_image": "/billing/img-api.php?text=Elasticsearch&subtitle=Ingest+pipeline&color=purple&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Elasticsearch",
+        "Elasticsearch ingest",
+        "Geo point",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Elasticsearch IP Enrichment with a Local Index",
+    "seo_desc": "Prepare a small IPFly bulk file, execute an Elasticsearch enrich policy and test the ingest pipeline with matching and missing source IPs.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

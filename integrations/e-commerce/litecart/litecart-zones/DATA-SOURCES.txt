@@ -1,0 +1,6 @@
+Country and subdivision data adapted from Debian iso-codes via pycountry 26.2.16.
+https://pypi.org/project/pycountry/26.2.16/
+https://salsa.debian.org/iso-codes-team/iso-codes
+Copyright ISO codes contributors. Data licensed under LGPL-2.1, included.
+Country codes, subdivision names and types are repackaged as editable data.
+The IPFly software license does not replace the geographic data licenses.

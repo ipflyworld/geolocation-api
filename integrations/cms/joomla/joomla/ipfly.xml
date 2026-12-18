@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+  <name>System - IPFly Country Rules</name>
+  <author>IPFly</author>
+  <version>1.0.0</version>
+  <license>GPL-2.0-or-later</license>
+  <description>Apply one country rule to one public landing page. Requires PHP cURL and the IPFLY_TOKEN environment variable.</description>
+  <namespace path="src">IPFly\Plugin\System\Ipfly</namespace>
+  <files>
+    <folder plugin="ipfly">services</folder>
+    <folder>src</folder>
+    <filename>README.md</filename>
+  </files>
+  <config><fields name="params"><fieldset name="basic">
+    <field name="source" type="text" label="Entry path" hint="/choose-region" description="Exact site path including any subdirectory. No query string." />
+    <field name="countries" type="text" label="Country codes" hint="CA,US" description="Comma-separated two-letter codes" />
+    <field name="action" type="list" label="Action" default="off">
+      <option value="off">Disabled</option>
+      <option value="redirect">Redirect (302)</option>
+      <option value="block">Show a 403 response</option>
+    </field>
+    <field name="target" type="text" label="Destination path" hint="/north-america" showon="action:redirect" />
+  </fieldset></fields></config>
+</extension>

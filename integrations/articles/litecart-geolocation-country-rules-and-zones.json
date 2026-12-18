@@ -1,0 +1,28 @@
+{
+    "id": "7badc28a73db4c10",
+    "slug": "litecart-geolocation-country-rules-and-zones",
+    "views": 0,
+    "title": "LiteCart visitor location and shipping zones solve different problems",
+    "content": "<p>Someone in Berlin orders a present for a relative in Toronto. Their IP address can help suggest a regional storefront. The shipping destination comes from the address they enter. In LiteCart, those two decisions involve different data and different tools.</p>\n<p>IPFly offers two vMods for live requests and two offline data kits for the shop’s zone tables. You can use the importers without a key or install the location hint without changing any database rows.</p>\n<h2>Show a suggestion on Regional Settings</h2>\n<p>For Visitor Location, copy <code>includes/</code> into the shop root and install <code>ipfly_location.xml</code> in the active storage <code>vmods</code> folder. If storage lives outside the application, keep the PHP helper in the application directory.</p>\n<p>Use a compatible PHP 8.1+ installation with cURL and set <code>IPFLY_TOKEN</code> for the web worker. Exclude Regional Settings from shared caches. Open the page as a visitor and check that the approximate location appears above the form. Leave the IP display disabled unless you specifically need it.</p>\n<h2>Test a storefront rule independently</h2>\n<p>The Storefront Blocker uses <code>ipfly_blocker.xml</code>. Use <code>countries.html</code> to select codes and set <code>IPFLY_BLOCK_COUNTRIES</code> in the server environment. Check a product as a guest on both matching and unmatched networks. Clear the variable and reload workers to disable the restriction.</p>\n<h2>Preview the offline data first</h2>\n<p>Continent Geo Zones groups countries and territories into seven regions. World Subdivisions supplies country subdivisions. Extract each into its own private directory outside the web root. For LiteCart 2.7, use PHP 8.2+ CLI with PDO MySQL and a copy of the database.</p>\n<p>Configure <code>LITECART_DSN</code>, <code>LITECART_USER</code>, <code>LITECART_PASSWORD</code> and the correct <code>LITECART_PREFIX</code> for that copy. Start with a read-only account. Run this command from each kit’s directory.</p>\n<pre><code>php import.php --country=CA</code></pre>\n<p>Review the proposed rows and compare them with your existing zones. The default invocation previews changes. Before choosing <code>--apply</code>, back up the target database and ensure no other zone editor is running. The importer inserts missing records. A failed run can leave partial changes on some table engines.</p>\n<h2>Verify what actually changed</h2>\n<p>Repeat the preview after importing and test a Canadian delivery address. A zone membership alone does not configure a shipping method or a rate. Test those settings separately from the location hint.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#litecart-location\">Visitor Location</a> · <a href=\"/assets/downloads/ipfly-litecart-location-1.0.0.zip\">Download Visitor Location ZIP</a></li>\n<li><a href=\"/extensions/e-commerce#litecart-blocker\">Storefront Blocker</a> · <a href=\"/assets/downloads/ipfly-litecart-blocker-1.0.0.zip\">Download Storefront Blocker ZIP</a></li>\n<li><a href=\"/extensions/e-commerce#litecart-continents\">Continent Geo Zones</a> · <a href=\"/assets/downloads/ipfly-litecart-continents-1.0.0.zip\">Download Continent Geo Zones ZIP</a></li>\n<li><a href=\"/extensions/e-commerce#litecart-zones\">World Subdivisions</a> · <a href=\"/assets/downloads/ipfly-litecart-zones-1.0.0.zip\">Download World Subdivisions ZIP</a></li></ul>",
+    "excerpt": "Choose between four IPFly tools for LiteCart. Add a visitor location hint, test catalog rules or preview continent and subdivision imports offline.",
+    "cover_image": "/billing/img-api.php?text=LiteCart&subtitle=Location+and+geo+zones&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "LiteCart",
+        "LiteCart vMod",
+        "Geo zones",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 3,
+    "seo_title": "LiteCart Geolocation, Country Rules and Geo Zones",
+    "seo_desc": "Choose between four IPFly tools for LiteCart. Add a visitor location hint, test catalog rules or preview continent and subdivision imports offline.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

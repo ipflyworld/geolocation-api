@@ -1,0 +1,28 @@
+{
+    "id": "00ad8cdb933ed231",
+    "slug": "codeigniter-4-store-finder-ip-location",
+    "views": 0,
+    "title": "Give a CodeIgniter 4 store finder a useful starting location",
+    "content": "<p>A store finder opens on a world map. Most visitors immediately type a city, even when an approximate regional view would give them a useful starting point. The IPFly library supplies a possible map center. The shopper still chooses the store.</p>\n<h2>Install the libraries</h2>\n<p>On CodeIgniter 4.x with PHP 8.2+ and cURL, copy <code>app/Libraries/IpflyGeo.php</code> into the matching directory. Set <code>IPFLY_TOKEN</code> for the PHP worker. Add <code>IpflySecurity.php</code> only if another action needs network signals.</p>\n<p>Use the address resolved by the framework. If a load balancer sits in front of the application, check the trusted proxy settings first.</p>\n<h2>Preserve a latitude or longitude of zero</h2>\n<p>In a controller action, validate the pair before handing it to the map. A simple truthiness check drops valid coordinates along the equator or prime meridian.</p>\n<pre><code>$geo = new \\App\\Libraries\\IpflyGeo();\n$row = $geo-&gt;lookup($this-&gt;request-&gt;getIPAddress());\n$lat = $row['latitude'] ?? null;\n$lon = $row['longitude'] ?? null;\n$center = null;\nif (is_numeric($lat) &amp;&amp; is_numeric($lon)\n    &amp;&amp; abs((float) $lat) &lt;= 90 &amp;&amp; abs((float) $lon) &lt;= 180) {\n    $center = [(float) $lat, (float) $lon];\n}</code></pre>\n<p>This example returns latitude first. Check your map component’s expected coordinate order before using the pair. If either coordinate is absent, keep the normal search view. Avoid placing a pin at zero by converting missing values to numbers too early.</p>\n<h2>Test with three fixtures</h2>\n<p>Try a valid pair, one with a zero longitude and one with no longitude. Only the last should fall back. Confirm that entering a postcode always overrides the suggestion.</p>\n<p>For a separate internal workflow, instantiate <code>\\App\\Libraries\\IpflySecurity</code> and call <code>lookup()</code> with the same trusted address source. A VPN flag can help explain an unexpected map center. It cannot tell the store which pickup point the shopper wants.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#codeigniter-geo\">CodeIgniter Geolocation</a> · <a href=\"/assets/downloads/ipfly-codeigniter-geo-1.0.0.zip\">Download CodeIgniter Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#codeigniter-security\">CodeIgniter Security</a> · <a href=\"/assets/downloads/ipfly-codeigniter-security-1.0.0.zip\">Download CodeIgniter Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Read visitor coordinates in a CodeIgniter controller, preserve valid zero values and keep the manual store search available when location data is missing.",
+    "cover_image": "/billing/img-api.php?text=CodeIgniter&subtitle=Store+finder&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "CodeIgniter",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "CodeIgniter 4 IP Geolocation and Store Suggestions",
+    "seo_desc": "Read visitor coordinates in a CodeIgniter controller, preserve valid zero values and keep the manual store search available when location data is missing.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

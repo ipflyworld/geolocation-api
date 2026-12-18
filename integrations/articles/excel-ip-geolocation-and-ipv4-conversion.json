@@ -1,0 +1,28 @@
+{
+    "id": "ecc3e3e7990dfea2",
+    "slug": "excel-ip-geolocation-and-ipv4-conversion",
+    "views": 0,
+    "title": "How to look up IP addresses and convert IPv4 numbers in Excel",
+    "content": "<p>A spreadsheet arrives with a column called client_ip. Some rows look like <code>8.8.8.8</code> and others look like <code>3221225985</code>. Sending the mixed column straight to a lookup tool will leave you wondering which rows failed and why.</p>\n<p>IPFly provides two Excel task panes. IPv4 Converter changes how an address is represented. IP Geolocation looks up public addresses and creates a separate worksheet with available location and network data.</p>\n<h2>Load the add-in you need</h2>\n<p>Extract each ZIP into its own directory. Both contain a file named <code>manifest.xml</code>. In an Excel environment that supports ExcelApi 1.9 and add-in sideloading, upload the appropriate manifest through the add-in manager. If your organization manages add-ins centrally, use its deployment process.</p>\n<p>The panes load hosted files from IPFly and Microsoft’s Office.js runtime. They need internet access to open. The conversion itself runs locally without a key.</p>\n<h2>Normalize a mixed list</h2>\n<p>Select one column of up to 1,000 rows without a header. Try the converter with these pairs in a test workbook.</p>\n<pre><code>192.0.2.1         3221225985\n0.0.0.0           0\n255.255.255.255   4294967295</code></pre>\n<p>The converter works in both directions. A dotted address becomes a number and a number becomes a dotted address. For a mixed source, take the dotted value from the appropriate column on each row. Preserve the original row identifier before sorting. These examples check arithmetic only and are unsuitable for a public location lookup.</p>\n<h2>Estimate the request count</h2>\n<p>Open the geolocation pane and enter a dedicated <a href=\"/billing/\">IPFly key</a>. Select up to 25 rows of public IPv4 or IPv6 addresses. A selection containing the same public address three times and one other address needs two lookups in that run. Starting a new run creates a fresh lookup cache.</p>\n<p>The result sheet keeps the input and status next to the returned fields. Check the status before grouping rows by country or ASN. Private addresses are skipped, and blank provider fields may simply be unavailable on your plan. Close the task pane when finished.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#excel-geo\">IP Geolocation</a> · <a href=\"/assets/downloads/ipfly-excel-geo-1.0.0.zip\">Download IP Geolocation ZIP</a></li>\n<li><a href=\"/extensions/others#excel-convert\">IPv4 Converter</a> · <a href=\"/assets/downloads/ipfly-excel-convert-1.0.0.zip\">Download IPv4 Converter ZIP</a></li></ul>",
+    "excerpt": "Turn public IP addresses into a new Excel location sheet, convert decimal IPv4 values locally and estimate how many lookups a selection will use.",
+    "cover_image": "/billing/img-api.php?text=Microsoft+Excel&subtitle=Lookups+and+conversion&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Microsoft Excel",
+        "Excel add-ins",
+        "IPv4",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Excel IP Geolocation and IPv4 Decimal Conversion",
+    "seo_desc": "Turn public IP addresses into a new Excel location sheet, convert decimal IPv4 values locally and estimate how many lookups a selection will use.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

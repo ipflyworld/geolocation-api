@@ -1,0 +1,28 @@
+{
+    "id": "ece4c5e4447cc076",
+    "slug": "wix-velo-regional-store-suggestion",
+    "views": 0,
+    "title": "Build a “Suggest my store” button in Wix Velo",
+    "content": "<p>A visitor browsing from France might be buying a gift for someone in Canada. Redirecting them immediately can put the wrong catalog in front of them. A two-step store picker gives the shopper a chance to check the suggestion first.</p>\n<p>The IPFly Wix starter contains a backend HTTP function and a page script. One button asks for a country lookup. The other takes the shopper to the suggested store after they confirm.</p>\n<h2>Prepare the storefront</h2>\n<p>Create the regional pages and a general store page. Keep a manual selector visible even when the lookup is unavailable. In Wix developer mode, create two buttons with these IDs.</p>\n<pre><code>detectRegion    Suggest my store\nvisitRegion     Open suggested store</code></pre>\n<p>Collapse <code>visitRegion</code> on load. Showing it before a result arrives would offer a destination the script has yet to choose.</p>\n<h2>Connect the browser and backend</h2>\n<ol><li>Store a dedicated <a href=\"/billing/\">IPFly key</a> under <code>IPFLY_TOKEN</code> in Wix Secrets Manager.</li><li>Merge <code>backend/http-functions.js</code> into the existing backend file. Keep other exports and combine duplicate imports.</li><li>Copy <code>page.js</code> into the page code. Replace the example site address with the exact published site URL, including the site name on a free Wix URL. Remove the trailing slash.</li><li>Change the region paths and the <code>/store</code> fallback to pages that exist on your site.</li></ol>\n<p>The first button sends a POST to the site’s <code>/_functions/ipflyCountry</code> endpoint. Only the backend needs the key. Keep the request on the published site’s own origin.</p>\n<h2>Test the two decisions separately</h2>\n<p>Publish to a test site. Click <strong>Suggest my store</strong> and check the destination label without leaving the page. Then choose the second button. Repeat with a country outside your regional list and confirm that the general store remains reachable.</p>\n<p>A click-driven interface reduces unnecessary lookups during normal browsing. The HTTP endpoint itself is publicly callable, so monitor its quota separately and apply appropriate traffic limits. Check the browser’s network panel to confirm the key never appears in the page request.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/cms#wix\">Wix Velo Store Suggestion</a> · <a href=\"/assets/downloads/ipfly-wix-velo-1.0.0.zip\">Download Wix Velo Store Suggestion ZIP</a></li></ul>\n<p>For a store using an app proxy and Liquid, see the <a href=\"/billing/blog-post?slug=shopify-app-proxy-store-router\">Shopify store suggestion guide</a>.</p>",
+    "excerpt": "Connect a Wix Velo page to a backend HTTP function, keep your IPFly key in Secrets Manager and let shoppers choose their regional store.",
+    "cover_image": "/billing/img-api.php?text=Wix&subtitle=Store+suggestions&color=green&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Wix",
+        "Velo",
+        "Wix Stores",
+        "Country detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Wix Velo IP Geolocation for Store Suggestions",
+    "seo_desc": "Connect a Wix Velo page to a backend HTTP function, keep your IPFly key in Secrets Manager and let shoppers choose their regional store.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

@@ -1,0 +1,28 @@
+{
+    "id": "d5f5441a4b396d66",
+    "slug": "chrome-website-ip-public-dns",
+    "views": 0,
+    "title": "Which IP address does a website use? A Chrome lookup walkthrough",
+    "content": "<p>Your team moves a site to a CDN, but a lookup still shows the old hosting region. Before changing the configuration again, check which hostname you tested. The bare domain and its www subdomain can return different public addresses.</p>\n<p>IPFly Site Location for Chrome gives you a quick way to compare them. It performs a public DNS lookup on demand and shows network details for one result. A browser’s current connection may use a different address.</p>\n<h2>Load the local extension</h2>\n<ol><li>Unzip the Chrome package into a permanent folder.</li><li>Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Select the folder containing <code>manifest.json</code>.</li><li>Open a public site, then open the extension and confirm the hostname printed above the key field.</li></ol>\n<h2>Understand the two requests</h2>\n<p>Choosing <strong>Lookup</strong> sends the hostname to Google Public DNS. The extension asks for an A record first and tries AAAA if it finds no usable public IPv4 address. A public IP literal can skip name resolution.</p>\n<p>IPFly receives the selected public address and the key you enter. The page path, search parameters and document contents are unnecessary for the lookup. The popup clears the key when you close it. Avoid running the tool on private company hostnames.</p>\n<h2>Compare the right values</h2>\n<p>Try your published homepage and the www version. Check which hostname remains in the address bar after redirects. If both pages redirect to the same host, you are testing that final name twice.</p>\n<p>Record the returned IP, ASN and network name. A different city with the same network operator can reflect CDN routing. If you need to know the exact address used for a particular page request, compare the connection details in Chrome’s Network panel with the public DNS result.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#chrome\">Site Location</a> · <a href=\"/assets/downloads/ipfly-chrome-1.0.0.zip\">Download Site Location ZIP</a></li></ul>\n<p>For a version that uses Firefox’s DNS API, see <a href=\"/billing/blog-post?slug=firefox-website-ip-location-addon\">Site Location for Firefox</a>.</p>",
+    "excerpt": "Load IPFly Site Location as an unpacked Chrome extension. See which data goes to Google Public DNS and IPFly and why a CDN address can vary.",
+    "cover_image": "/billing/img-api.php?text=Chrome&subtitle=DNS+and+IP+location&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Chrome",
+        "Chrome extension",
+        "Public DNS",
+        "CDN",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Chrome Website IP Lookup with Google Public DNS",
+    "seo_desc": "Load IPFly Site Location as an unpacked Chrome extension. See which data goes to Google Public DNS and IPFly and why a CDN address can vary.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

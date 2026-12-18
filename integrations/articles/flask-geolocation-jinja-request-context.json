@@ -1,0 +1,28 @@
+{
+    "id": "d86dbb71539afcbe",
+    "slug": "flask-geolocation-jinja-request-context",
+    "views": 0,
+    "title": "Show a regional message in Flask and Jinja using one lookup",
+    "content": "<p>A course catalog has an optional banner for learners in India. On some visits the country will be missing. The page must still render, and the next visitor should never inherit the previous country. Flask’s request context gives the banner a natural lifetime.</p>\n<h2>Install in the application factory</h2>\n<p>The extensions target Flask 3.x and Python 3.13+. Put <code>ipfly_geo.py</code> and <code>ipfly_security.py</code> beside the application module. Set <code>IPFLY_TOKEN</code> for the worker process. Register the modules before returning the app from your factory.</p>\n<pre><code>from flask import Flask, g, render_template\nimport ipfly_geo\nimport ipfly_security\n\ndef create_app():\n    app = Flask(__name__)\n    ipfly_geo.install(app, paths=[\"/courses\"])\n    ipfly_security.install(app, paths=[\"/courses/review\"])\n\n    @app.get(\"/courses\")\n    def courses():\n        country = g.ipfly_geo.get(\"country_code2\")\n        return render_template(\"courses.html\", show_india=country == \"IN\")\n\n    return app</code></pre>\n<h2>Keep the template simple</h2>\n<p>In <code>templates/courses.html</code>, show an optional link to a regional schedule. The full course directory remains available to every visitor.</p>\n<pre><code>{% if show_india %}\n  &lt;a href=\"/schedules/india\"&gt;See class times for India&lt;/a&gt;\n{% endif %}</code></pre>\n<p>Both modules can share a lookup on overlapping paths. In a private review view, read <code>g.ipfly_security.get(\"is_proxy\")</code> and handle missing values explicitly. The public banner only needs a boolean.</p>\n<h2>Check isolation between requests</h2>\n<p>Run two separate test requests. Supply an Indian country code on the first and an empty dictionary on the second. Verify that the second response omits the banner. Then test a route outside <code>/courses</code> and confirm it consumes no lookup.</p>\n<p>If the wrong banner persists, look for a module-level variable or a full-page cache serving the first response. A shared template fragment containing the link also needs a cache key that distinguishes its two states.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#flask-geo\">Flask Geolocation</a> · <a href=\"/assets/downloads/ipfly-flask-geo-1.0.0.zip\">Download Flask Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#flask-security\">Flask Security</a> · <a href=\"/assets/downloads/ipfly-flask-security-1.0.0.zip\">Download Flask Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Add IPFly to a Flask application factory, read location from g in a view and verify that one request’s suggestion never leaks into the next.",
+    "cover_image": "/billing/img-api.php?text=Flask&subtitle=Flask+and+Jinja&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Flask",
+        "Python",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Flask IP Geolocation with g and Jinja",
+    "seo_desc": "Add IPFly to a Flask application factory, read location from g in a view and verify that one request’s suggestion never leaks into the next.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

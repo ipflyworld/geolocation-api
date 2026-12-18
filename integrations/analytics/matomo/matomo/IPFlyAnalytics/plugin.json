@@ -1,0 +1,17 @@
+{
+  "name": "IPFlyAnalytics",
+  "version": "1.0.0",
+  "description": "Generate an IPFly network and proxy report with the ipfly:report console command.",
+  "homepage": "https://ipfly.world/extensions/analytics",
+  "license": "GPL v3+",
+  "authors": [
+    {
+      "name": "IPFly",
+      "homepage": "https://ipfly.world/"
+    }
+  ],
+  "require": {
+    "matomo": ">=5.0.0,<6.0.0",
+    "php": ">=8.2.0"
+  }
+}

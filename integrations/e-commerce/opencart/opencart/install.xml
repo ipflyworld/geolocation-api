@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+  <name>IPFly product routing</name>
+  <code>ipfly_product_routing</code><version>1.0.0</version><author>IPFly</author>
+  <link>https://ipfly.world/extensions/e-commerce</link>
+  <file path="catalog/controller/product/product.php">
+    <operation>
+      <search><![CDATA[if ($product_info) {]]></search>
+      <add position="after"><![CDATA[
+        $ipfly = require DIR_SYSTEM.'library/ipfly_market.php';
+        if ($ipfly->page() && getenv('IPFLY_ROUTES') && !headers_sent()) {
+            header('Cache-Control: private, no-store');
+            $ipfly->redirect($ipfly->destination((int)$product_id));
+        }
+      ]]></add>
+    </operation>
+  </file>
+</modification>

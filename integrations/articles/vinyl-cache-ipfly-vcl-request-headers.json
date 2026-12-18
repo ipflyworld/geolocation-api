@@ -1,0 +1,28 @@
+{
+    "id": "42ced9231c840a8d",
+    "slug": "vinyl-cache-ipfly-vcl-request-headers",
+    "views": 0,
+    "title": "Generate Vinyl Cache request headers from saved IP data",
+    "content": "<p>A staging environment needs to reproduce the regional banner seen by a few known clients. Calling a remote service for every cache request would make the test harder to repeat. A small local snapshot lets you hold the input constant.</p>\n<p>The two IPFly generators produce VCL includes from saved JSON. Each supports up to 500 exact addresses. A client outside the snapshot has no match. That makes the kit useful for a bounded set of known addresses.</p>\n<h2>Generate the includes separately</h2>\n<p>Unzip Country Headers and Security Headers into different directories. Both contain <code>generate.py</code>. Try the fictional samples using Python 3.10+ and new output filenames. Run each command inside the appropriate package.</p>\n<pre><code>python generate.py results.json &gt; ipfly_geo.vcl</code></pre>\n<pre><code>python generate.py results.json &gt; ipfly_security.vcl</code></pre>\n<p>Inspect the generated files before loading them. The geography rules can set country and region. The security rules cover VPN, proxy, Tor and data center indicators. An absent signal leaves its header unset.</p>\n<h2>Call the rules in the right place</h2>\n<p>Put the includes alongside your staging VCL. Declare them at top level and merge the calls into your existing <code>vcl_recv</code>. Use only the includes you actually generated.</p>\n<pre><code>include \"ipfly_geo.vcl\";\ninclude \"ipfly_security.vcl\";\n\nsub vcl_recv {\n    call ipfly_geo;\n    call ipfly_security;\n}</code></pre>\n<p>Each subroutine clears its own incoming headers before applying matches. It compares <code>client.ip</code> directly. If an upstream proxy connects to the cache, that address may belong to the proxy.</p>\n<h2>Check what the next visitor receives</h2>\n<p>Validate the combined VCL on staging. Try a known client and an unmatched one. Confirm that the second request has no leftover <code>X-IPFly-Country</code> value. If the origin personalizes HTML, vary the cache key on every relevant dimension or bypass caching for that response.</p>\n<p>Regenerate the include as your authorized data changes. The generator works offline, so the rules never refresh themselves.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#vinyl-geo\">Country Headers</a> · <a href=\"/assets/downloads/ipfly-vinyl-geo-1.0.0.zip\">Download Country Headers ZIP</a></li>\n<li><a href=\"/extensions/others#vinyl-security\">Security Headers</a> · <a href=\"/assets/downloads/ipfly-vinyl-security-1.0.0.zip\">Download Security Headers ZIP</a></li></ul>",
+    "excerpt": "Generate exact-address VCL rules from saved IPFly results, clear incoming headers and check cache behavior for matched and unknown clients.",
+    "cover_image": "/billing/img-api.php?text=Vinyl+Cache&subtitle=Local+VCL+rules&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Vinyl Cache",
+        "VCL",
+        "HTTP caching",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Vinyl Cache VCL Headers from IPFly JSON",
+    "seo_desc": "Generate exact-address VCL rules from saved IPFly results, clear incoming headers and check cache behavior for matched and unknown clients.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

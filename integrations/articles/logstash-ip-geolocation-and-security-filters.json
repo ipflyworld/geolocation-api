@@ -1,0 +1,28 @@
+{
+    "id": "0bc93574ec994b16",
+    "slug": "logstash-ip-geolocation-and-security-filters",
+    "views": 0,
+    "title": "Enrich Logstash events without losing the original IP field",
+    "content": "<p>A dashboard shows fewer events with countries than the pipeline received. That gap can come from private addresses, missing fields or a rate limit. Keep the original event and the filter tags so you can tell those cases apart.</p>\n<p>IPFly Event Locations and Event Signals are Ruby filters for Logstash. One writes location and network details. The other returns available VPN, proxy, Tor and hosting flags. Try each filter separately before you combine them.</p>\n<h2>Follow one event through the filter</h2>\n<p>Use a development pipeline with a small sample. The supplied configuration expects a nested <code>[source][ip]</code> field. A literal key named <code>source.ip</code> has a different shape.</p>\n<pre><code>{\"source\":{\"ip\":\"8.8.8.8\"},\"event\":{\"action\":\"example\"}}</code></pre>\n<ol><li>Copy <code>ipfly_geo.rb</code> to <code>/etc/logstash/</code> and merge its <code>filter.conf</code> into the pipeline.</li><li>Set <code>IPFLY_TOKEN</code> for the Logstash service. If your source field differs, change the filter to read the trusted client IP. Leave the target empty.</li><li>Validate the pipeline configuration before running the sample.</li></ol>\n<pre><code>bin/logstash -t -f /etc/logstash/conf.d/</code></pre>\n<p>Inspect <code>[ipfly][geo]</code> alongside the original fields. For security data, repeat with <code>ipfly_security.rb</code> and its configuration, keeping <code>[ipfly][security]</code> separate. Missing fields should stay unknown.</p>\n<h2>Interpret an event with no location</h2>\n<p>Private and malformed addresses pass through. A tag such as <code>_ipfly_geo_throttled</code> means a new lookup arrived before the next slot. The event continues immediately. Check for failed, unavailable and paused tags separately.</p>\n<p>The default filter allows four new requests per second per instance and holds up to 4,096 cached results for 30 minutes. Running both filters can consume two requests for one address. Measure distinct uncached addresses across all workers when estimating quota.</p>\n<h2>Decide where enrichment belongs</h2>\n<p>If the first lookup delays a busy worker, sample upstream or enrich a separate stream. Compare the number of events entering and leaving the test pipeline and report enrichment coverage separately. A missing country should never make an event disappear from the dashboard.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/analytics#logstash-geo\">Event Locations</a> · <a href=\"/assets/downloads/ipfly-logstash-geo-1.0.0.zip\">Download Event Locations ZIP</a></li>\n<li><a href=\"/extensions/analytics#logstash-security\">Event Signals</a> · <a href=\"/assets/downloads/ipfly-logstash-security-1.0.0.zip\">Download Event Signals ZIP</a></li></ul>\n<p>For a local lookup index on the ingest side, see <a href=\"/billing/blog-post?slug=elasticsearch-ip-enrichment-local-index\">Elasticsearch IP enrichment</a>.</p>",
+    "excerpt": "Add IPFly location and security filters to Logstash. Check the target fields, understand throttled events and estimate lookup volume on a sample stream.",
+    "cover_image": "/billing/img-api.php?text=Logstash&subtitle=Event+enrichment&color=purple&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Logstash",
+        "Log processing",
+        "IP geolocation",
+        "VPN",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Logstash IP Geolocation and Security Filters",
+    "seo_desc": "Add IPFly location and security filters to Logstash. Check the target fields, understand throttled events and estimate lookup volume on a sample stream.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

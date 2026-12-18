@@ -1,0 +1,250 @@
+country_code,country,continent_code,continent
+AW,Aruba,NA,North America
+AF,Afghanistan,AS,Asia
+AO,Angola,AF,Africa
+AI,Anguilla,NA,North America
+AX,Åland Islands,EU,Europe
+AL,Albania,EU,Europe
+AD,Andorra,EU,Europe
+AE,United Arab Emirates,AS,Asia
+AR,Argentina,SA,South America
+AM,Armenia,AS,Asia
+AS,American Samoa,OC,Oceania
+AQ,Antarctica,AN,Antarctica
+TF,French Southern Territories,AN,Antarctica
+AG,Antigua and Barbuda,NA,North America
+AU,Australia,OC,Oceania
+AT,Austria,EU,Europe
+AZ,Azerbaijan,AS,Asia
+BI,Burundi,AF,Africa
+BE,Belgium,EU,Europe
+BJ,Benin,AF,Africa
+BQ,"Bonaire, Sint Eustatius and Saba",NA,North America
+BF,Burkina Faso,AF,Africa
+BD,Bangladesh,AS,Asia
+BG,Bulgaria,EU,Europe
+BH,Bahrain,AS,Asia
+BS,Bahamas,NA,North America
+BA,Bosnia and Herzegovina,EU,Europe
+BL,Saint Barthélemy,NA,North America
+BY,Belarus,EU,Europe
+BZ,Belize,NA,North America
+BM,Bermuda,NA,North America
+BO,"Bolivia, Plurinational State of",SA,South America
+BR,Brazil,SA,South America
+BB,Barbados,NA,North America
+BN,Brunei Darussalam,AS,Asia
+BT,Bhutan,AS,Asia
+BV,Bouvet Island,AN,Antarctica
+BW,Botswana,AF,Africa
+CF,Central African Republic,AF,Africa
+CA,Canada,NA,North America
+CC,Cocos (Keeling) Islands,AS,Asia
+CH,Switzerland,EU,Europe
+CL,Chile,SA,South America
+CN,China,AS,Asia
+CI,Côte d'Ivoire,AF,Africa
+CM,Cameroon,AF,Africa
+CD,"Congo, The Democratic Republic of the",AF,Africa
+CG,Congo,AF,Africa
+CK,Cook Islands,OC,Oceania
+CO,Colombia,SA,South America
+KM,Comoros,AF,Africa
+CV,Cabo Verde,AF,Africa
+CR,Costa Rica,NA,North America
+CU,Cuba,NA,North America
+CW,Curaçao,NA,North America
+CX,Christmas Island,OC,Oceania
+KY,Cayman Islands,NA,North America
+CY,Cyprus,EU,Europe
+CZ,Czechia,EU,Europe
+DE,Germany,EU,Europe
+DJ,Djibouti,AF,Africa
+DM,Dominica,NA,North America
+DK,Denmark,EU,Europe
+DO,Dominican Republic,NA,North America
+DZ,Algeria,AF,Africa
+EC,Ecuador,SA,South America
+EG,Egypt,AF,Africa
+ER,Eritrea,AF,Africa
+EH,Western Sahara,AF,Africa
+ES,Spain,EU,Europe
+EE,Estonia,EU,Europe
+ET,Ethiopia,AF,Africa
+FI,Finland,EU,Europe
+FJ,Fiji,OC,Oceania
+FK,Falkland Islands (Malvinas),SA,South America
+FR,France,EU,Europe
+FO,Faroe Islands,EU,Europe
+FM,"Micronesia, Federated States of",OC,Oceania
+GA,Gabon,AF,Africa
+GB,United Kingdom,EU,Europe
+GE,Georgia,AS,Asia
+GG,Guernsey,EU,Europe
+GH,Ghana,AF,Africa
+GI,Gibraltar,EU,Europe
+GN,Guinea,AF,Africa
+GP,Guadeloupe,NA,North America
+GM,Gambia,AF,Africa
+GW,Guinea-Bissau,AF,Africa
+GQ,Equatorial Guinea,AF,Africa
+GR,Greece,EU,Europe
+GD,Grenada,NA,North America
+GL,Greenland,NA,North America
+GT,Guatemala,NA,North America
+GF,French Guiana,SA,South America
+GU,Guam,OC,Oceania
+GY,Guyana,SA,South America
+HK,Hong Kong,AS,Asia
+HM,Heard Island and McDonald Islands,AN,Antarctica
+HN,Honduras,NA,North America
+HR,Croatia,EU,Europe
+HT,Haiti,NA,North America
+HU,Hungary,EU,Europe
+ID,Indonesia,AS,Asia
+IM,Isle of Man,EU,Europe
+IN,India,AS,Asia
+IO,British Indian Ocean Territory,AS,Asia
+IE,Ireland,EU,Europe
+IR,"Iran, Islamic Republic of",AS,Asia
+IQ,Iraq,AS,Asia
+IS,Iceland,EU,Europe
+IL,Israel,AS,Asia
+IT,Italy,EU,Europe
+JM,Jamaica,NA,North America
+JE,Jersey,EU,Europe
+JO,Jordan,AS,Asia
+JP,Japan,AS,Asia
+KZ,Kazakhstan,AS,Asia
+KE,Kenya,AF,Africa
+KG,Kyrgyzstan,AS,Asia
+KH,Cambodia,AS,Asia
+KI,Kiribati,OC,Oceania
+KN,Saint Kitts and Nevis,NA,North America
+KR,"Korea, Republic of",AS,Asia
+KW,Kuwait,AS,Asia
+LA,Lao People's Democratic Republic,AS,Asia
+LB,Lebanon,AS,Asia
+LR,Liberia,AF,Africa
+LY,Libya,AF,Africa
+LC,Saint Lucia,NA,North America
+LI,Liechtenstein,EU,Europe
+LK,Sri Lanka,AS,Asia
+LS,Lesotho,AF,Africa
+LT,Lithuania,EU,Europe
+LU,Luxembourg,EU,Europe
+LV,Latvia,EU,Europe
+MO,Macao,AS,Asia
+MF,Saint Martin (French part),NA,North America
+MA,Morocco,AF,Africa
+MC,Monaco,EU,Europe
+MD,"Moldova, Republic of",EU,Europe
+MG,Madagascar,AF,Africa
+MV,Maldives,AS,Asia
+MX,Mexico,NA,North America
+MH,Marshall Islands,OC,Oceania
+MK,North Macedonia,EU,Europe
+ML,Mali,AF,Africa
+MT,Malta,EU,Europe
+MM,Myanmar,AS,Asia
+ME,Montenegro,EU,Europe
+MN,Mongolia,AS,Asia
+MP,Northern Mariana Islands,OC,Oceania
+MZ,Mozambique,AF,Africa
+MR,Mauritania,AF,Africa
+MS,Montserrat,NA,North America
+MQ,Martinique,NA,North America
+MU,Mauritius,AF,Africa
+MW,Malawi,AF,Africa
+MY,Malaysia,AS,Asia
+YT,Mayotte,AF,Africa
+NA,Namibia,AF,Africa
+NC,New Caledonia,OC,Oceania
+NE,Niger,AF,Africa
+NF,Norfolk Island,OC,Oceania
+NG,Nigeria,AF,Africa
+NI,Nicaragua,NA,North America
+NU,Niue,OC,Oceania
+NL,Netherlands,EU,Europe
+NO,Norway,EU,Europe
+NP,Nepal,AS,Asia
+NR,Nauru,OC,Oceania
+NZ,New Zealand,OC,Oceania
+OM,Oman,AS,Asia
+PK,Pakistan,AS,Asia
+PA,Panama,NA,North America
+PN,Pitcairn,OC,Oceania
+PE,Peru,SA,South America
+PH,Philippines,AS,Asia
+PW,Palau,OC,Oceania
+PG,Papua New Guinea,OC,Oceania
+PL,Poland,EU,Europe
+PR,Puerto Rico,NA,North America
+KP,"Korea, Democratic People's Republic of",AS,Asia
+PT,Portugal,EU,Europe
+PY,Paraguay,SA,South America
+PS,"Palestine, State of",AS,Asia
+PF,French Polynesia,OC,Oceania
+QA,Qatar,AS,Asia
+RE,Réunion,AF,Africa
+RO,Romania,EU,Europe
+RU,Russian Federation,EU,Europe
+RW,Rwanda,AF,Africa
+SA,Saudi Arabia,AS,Asia
+SD,Sudan,AF,Africa
+SN,Senegal,AF,Africa
+SG,Singapore,AS,Asia
+GS,South Georgia and the South Sandwich Islands,AN,Antarctica
+SH,"Saint Helena, Ascension and Tristan da Cunha",AF,Africa
+SJ,Svalbard and Jan Mayen,EU,Europe
+SB,Solomon Islands,OC,Oceania
+SL,Sierra Leone,AF,Africa
+SV,El Salvador,NA,North America
+SM,San Marino,EU,Europe
+SO,Somalia,AF,Africa
+PM,Saint Pierre and Miquelon,NA,North America
+RS,Serbia,EU,Europe
+SS,South Sudan,AF,Africa
+ST,Sao Tome and Principe,AF,Africa
+SR,Suriname,SA,South America
+SK,Slovakia,EU,Europe
+SI,Slovenia,EU,Europe
+SE,Sweden,EU,Europe
+SZ,Eswatini,AF,Africa
+SX,Sint Maarten (Dutch part),NA,North America
+SC,Seychelles,AF,Africa
+SY,Syrian Arab Republic,AS,Asia
+TC,Turks and Caicos Islands,NA,North America
+TD,Chad,AF,Africa
+TG,Togo,AF,Africa
+TH,Thailand,AS,Asia
+TJ,Tajikistan,AS,Asia
+TK,Tokelau,OC,Oceania
+TM,Turkmenistan,AS,Asia
+TL,Timor-Leste,OC,Oceania
+TO,Tonga,OC,Oceania
+TT,Trinidad and Tobago,NA,North America
+TN,Tunisia,AF,Africa
+TR,Türkiye,AS,Asia
+TV,Tuvalu,OC,Oceania
+TW,"Taiwan, Province of China",AS,Asia
+TZ,"Tanzania, United Republic of",AF,Africa
+UG,Uganda,AF,Africa
+UA,Ukraine,EU,Europe
+UM,United States Minor Outlying Islands,OC,Oceania
+UY,Uruguay,SA,South America
+US,United States,NA,North America
+UZ,Uzbekistan,AS,Asia
+VA,Holy See (Vatican City State),EU,Europe
+VC,Saint Vincent and the Grenadines,NA,North America
+VE,"Venezuela, Bolivarian Republic of",SA,South America
+VG,"Virgin Islands, British",NA,North America
+VI,"Virgin Islands, U.S.",NA,North America
+VN,Viet Nam,AS,Asia
+VU,Vanuatu,OC,Oceania
+WF,Wallis and Futuna,OC,Oceania
+WS,Samoa,OC,Oceania
+YE,Yemen,AS,Asia
+ZA,South Africa,AF,Africa
+ZM,Zambia,AF,Africa
+ZW,Zimbabwe,AF,Africa

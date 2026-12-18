@@ -1,0 +1,22 @@
+{
+  "mappings": {
+    "properties": {
+      "address": {
+        "type": "ip"
+      },
+      "details": {
+        "properties": {
+          "location": {
+            "type": "geo_point"
+          },
+          "zipcode": {
+            "type": "keyword"
+          },
+          "country_code2": {
+            "type": "keyword"
+          }
+        }
+      }
+    }
+  }
+}

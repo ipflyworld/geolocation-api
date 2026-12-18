@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPFly country picker</title>
+<style>body{max-width:860px;padding:18px;margin:auto;color:#eef5f5;background:#0e1011;font:16px/1.5 system-ui}input,textarea,button{box-sizing:border-box;background:#18201f;border:1px solid #435450;border-radius:8px;color:inherit;padding:10px;font:inherit}#countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-height:55vh;overflow:auto;margin:20px auto}label{padding:8px}textarea{width:100%;color:#a6ead9}input[type=checkbox]{accent-color:#91eac0}</style>
+<h1>Choose countries to restrict</h1>
+<p>Copy the resulting setting into your server environment. Clear the list to disable blocking.</p>
+<input type="search" placeholder="Find a country" aria-label="Find a country"> <button>Clear selection</button>
+<div id="countries"><label><input type="checkbox" value="AF"> Afghanistan · AF</label>
+<label><input type="checkbox" value="AL"> Albania · AL</label>
+<label><input type="checkbox" value="DZ"> Algeria · DZ</label>
+<label><input type="checkbox" value="AS"> American Samoa · AS</label>
+<label><input type="checkbox" value="AD"> Andorra · AD</label>
+<label><input type="checkbox" value="AO"> Angola · AO</label>
+<label><input type="checkbox" value="AI"> Anguilla · AI</label>
+<label><input type="checkbox" value="AQ"> Antarctica · AQ</label>
+<label><input type="checkbox" value="AG"> Antigua and Barbuda · AG</label>
+<label><input type="checkbox" value="AR"> Argentina · AR</label>
+<label><input type="checkbox" value="AM"> Armenia · AM</label>
+<label><input type="checkbox" value="AW"> Aruba · AW</label>
+<label><input type="checkbox" value="AU"> Australia · AU</label>
+<label><input type="checkbox" value="AT"> Austria · AT</label>
+<label><input type="checkbox" value="AZ"> Azerbaijan · AZ</label>
+<label><input type="checkbox" value="BS"> Bahamas · BS</label>
+<label><input type="checkbox" value="BH"> Bahrain · BH</label>
+<label><input type="checkbox" value="BD"> Bangladesh · BD</label>
+<label><input type="checkbox" value="BB"> Barbados · BB</label>
+<label><input type="checkbox" value="BY"> Belarus · BY</label>
+<label><input type="checkbox" value="BE"> Belgium · BE</label>
+<label><input type="checkbox" value="BZ"> Belize · BZ</label>
+<label><input type="checkbox" value="BJ"> Benin · BJ</label>
+<label><input type="checkbox" value="BM"> Bermuda · BM</label>
+<label><input type="checkbox" value="BT"> Bhutan · BT</label>
+<label><input type="checkbox" value="BO"> Bolivia, Plurinational State of · BO</label>
+<label><input type="checkbox" value="BQ"> Bonaire, Sint Eustatius and Saba · BQ</label>
+<label><input type="checkbox" value="BA"> Bosnia and Herzegovina · BA</label>
+<label><input type="checkbox" value="BW"> Botswana · BW</label>
+<label><input type="checkbox" value="BV"> Bouvet Island · BV</label>
+<label><input type="checkbox" value="BR"> Brazil · BR</label>
+<label><input type="checkbox" value="IO"> British Indian Ocean Territory · IO</label>
+<label><input type="checkbox" value="BN"> Brunei Darussalam · BN</label>
+<label><input type="checkbox" value="BG"> Bulgaria · BG</label>
+<label><input type="checkbox" value="BF"> Burkina Faso · BF</label>
+<label><input type="checkbox" value="BI"> Burundi · BI</label>
+<label><input type="checkbox" value="CV"> Cabo Verde · CV</label>
+<label><input type="checkbox" value="KH"> Cambodia · KH</label>
+<label><input type="checkbox" value="CM"> Cameroon · CM</label>
+<label><input type="checkbox" value="CA"> Canada · CA</label>
+<label><input type="checkbox" value="KY"> Cayman Islands · KY</label>
+<label><input type="checkbox" value="CF"> Central African Republic · CF</label>
+<label><input type="checkbox" value="TD"> Chad · TD</label>
+<label><input type="checkbox" value="CL"> Chile · CL</label>
+<label><input type="checkbox" value="CN"> China · CN</label>
+<label><input type="checkbox" value="CX"> Christmas Island · CX</label>
+<label><input type="checkbox" value="CC"> Cocos (Keeling) Islands · CC</label>
+<label><input type="checkbox" value="CO"> Colombia · CO</label>
+<label><input type="checkbox" value="KM"> Comoros · KM</label>
+<label><input type="checkbox" value="CG"> Congo · CG</label>
+<label><input type="checkbox" value="CD"> Congo, The Democratic Republic of the · CD</label>
+<label><input type="checkbox" value="CK"> Cook Islands · CK</label>
+<label><input type="checkbox" value="CR"> Costa Rica · CR</label>
+<label><input type="checkbox" value="HR"> Croatia · HR</label>
+<label><input type="checkbox" value="CU"> Cuba · CU</label>
+<label><input type="checkbox" value="CW"> Curaçao · CW</label>
+<label><input type="checkbox" value="CY"> Cyprus · CY</label>
+<label><input type="checkbox" value="CZ"> Czechia · CZ</label>
+<label><input type="checkbox" value="CI"> Côte d&#x27;Ivoire · CI</label>
+<label><input type="checkbox" value="DK"> Denmark · DK</label>
+<label><input type="checkbox" value="DJ"> Djibouti · DJ</label>
+<label><input type="checkbox" value="DM"> Dominica · DM</label>
+<label><input type="checkbox" value="DO"> Dominican Republic · DO</label>
+<label><input type="checkbox" value="EC"> Ecuador · EC</label>
+<label><input type="checkbox" value="EG"> Egypt · EG</label>
+<label><input type="checkbox" value="SV"> El Salvador · SV</label>
+<label><input type="checkbox" value="GQ"> Equatorial Guinea · GQ</label>
+<label><input type="checkbox" value="ER"> Eritrea · ER</label>
+<label><input type="checkbox" value="EE"> Estonia · EE</label>
+<label><input type="checkbox" value="SZ"> Eswatini · SZ</label>
+<label><input type="checkbox" value="ET"> Ethiopia · ET</label>
+<label><input type="checkbox" value="FK"> Falkland Islands (Malvinas) · FK</label>
+<label><input type="checkbox" value="FO"> Faroe Islands · FO</label>
+<label><input type="checkbox" value="FJ"> Fiji · FJ</label>
+<label><input type="checkbox" value="FI"> Finland · FI</label>
+<label><input type="checkbox" value="FR"> France · FR</label>
+<label><input type="checkbox" value="GF"> French Guiana · GF</label>
+<label><input type="checkbox" value="PF"> French Polynesia · PF</label>
+<label><input type="checkbox" value="TF"> French Southern Territories · TF</label>
+<label><input type="checkbox" value="GA"> Gabon · GA</label>
+<label><input type="checkbox" value="GM"> Gambia · GM</label>
+<label><input type="checkbox" value="GE"> Georgia · GE</label>
+<label><input type="checkbox" value="DE"> Germany · DE</label>
+<label><input type="checkbox" value="GH"> Ghana · GH</label>
+<label><input type="checkbox" value="GI"> Gibraltar · GI</label>
+<label><input type="checkbox" value="GR"> Greece · GR</label>
+<label><input type="checkbox" value="GL"> Greenland · GL</label>
+<label><input type="checkbox" value="GD"> Grenada · GD</label>
+<label><input type="checkbox" value="GP"> Guadeloupe · GP</label>
+<label><input type="checkbox" value="GU"> Guam · GU</label>
+<label><input type="checkbox" value="GT"> Guatemala · GT</label>
+<label><input type="checkbox" value="GG"> Guernsey · GG</label>
+<label><input type="checkbox" value="GN"> Guinea · GN</label>
+<label><input type="checkbox" value="GW"> Guinea-Bissau · GW</label>
+<label><input type="checkbox" value="GY"> Guyana · GY</label>
+<label><input type="checkbox" value="HT"> Haiti · HT</label>
+<label><input type="checkbox" value="HM"> Heard Island and McDonald Islands · HM</label>
+<label><input type="checkbox" value="VA"> Holy See (Vatican City State) · VA</label>
+<label><input type="checkbox" value="HN"> Honduras · HN</label>
+<label><input type="checkbox" value="HK"> Hong Kong · HK</label>
+<label><input type="checkbox" value="HU"> Hungary · HU</label>
+<label><input type="checkbox" value="IS"> Iceland · IS</label>
+<label><input type="checkbox" value="IN"> India · IN</label>
+<label><input type="checkbox" value="ID"> Indonesia · ID</label>
+<label><input type="checkbox" value="IR"> Iran, Islamic Republic of · IR</label>
+<label><input type="checkbox" value="IQ"> Iraq · IQ</label>
+<label><input type="checkbox" value="IE"> Ireland · IE</label>
+<label><input type="checkbox" value="IM"> Isle of Man · IM</label>
+<label><input type="checkbox" value="IL"> Israel · IL</label>
+<label><input type="checkbox" value="IT"> Italy · IT</label>
+<label><input type="checkbox" value="JM"> Jamaica · JM</label>
+<label><input type="checkbox" value="JP"> Japan · JP</label>
+<label><input type="checkbox" value="JE"> Jersey · JE</label>
+<label><input type="checkbox" value="JO"> Jordan · JO</label>
+<label><input type="checkbox" value="KZ"> Kazakhstan · KZ</label>
+<label><input type="checkbox" value="KE"> Kenya · KE</label>
+<label><input type="checkbox" value="KI"> Kiribati · KI</label>
+<label><input type="checkbox" value="KP"> Korea, Democratic People&#x27;s Republic of · KP</label>
+<label><input type="checkbox" value="KR"> Korea, Republic of · KR</label>
+<label><input type="checkbox" value="KW"> Kuwait · KW</label>
+<label><input type="checkbox" value="KG"> Kyrgyzstan · KG</label>
+<label><input type="checkbox" value="LA"> Lao People&#x27;s Democratic Republic · LA</label>
+<label><input type="checkbox" value="LV"> Latvia · LV</label>
+<label><input type="checkbox" value="LB"> Lebanon · LB</label>
+<label><input type="checkbox" value="LS"> Lesotho · LS</label>
+<label><input type="checkbox" value="LR"> Liberia · LR</label>
+<label><input type="checkbox" value="LY"> Libya · LY</label>
+<label><input type="checkbox" value="LI"> Liechtenstein · LI</label>
+<label><input type="checkbox" value="LT"> Lithuania · LT</label>
+<label><input type="checkbox" value="LU"> Luxembourg · LU</label>
+<label><input type="checkbox" value="MO"> Macao · MO</label>
+<label><input type="checkbox" value="MG"> Madagascar · MG</label>
+<label><input type="checkbox" value="MW"> Malawi · MW</label>
+<label><input type="checkbox" value="MY"> Malaysia · MY</label>
+<label><input type="checkbox" value="MV"> Maldives · MV</label>
+<label><input type="checkbox" value="ML"> Mali · ML</label>
+<label><input type="checkbox" value="MT"> Malta · MT</label>
+<label><input type="checkbox" value="MH"> Marshall Islands · MH</label>
+<label><input type="checkbox" value="MQ"> Martinique · MQ</label>
+<label><input type="checkbox" value="MR"> Mauritania · MR</label>
+<label><input type="checkbox" value="MU"> Mauritius · MU</label>
+<label><input type="checkbox" value="YT"> Mayotte · YT</label>
+<label><input type="checkbox" value="MX"> Mexico · MX</label>
+<label><input type="checkbox" value="FM"> Micronesia, Federated States of · FM</label>
+<label><input type="checkbox" value="MD"> Moldova, Republic of · MD</label>
+<label><input type="checkbox" value="MC"> Monaco · MC</label>
+<label><input type="checkbox" value="MN"> Mongolia · MN</label>
+<label><input type="checkbox" value="ME"> Montenegro · ME</label>
+<label><input type="checkbox" value="MS"> Montserrat · MS</label>
+<label><input type="checkbox" value="MA"> Morocco · MA</label>
+<label><input type="checkbox" value="MZ"> Mozambique · MZ</label>
+<label><input type="checkbox" value="MM"> Myanmar · MM</label>
+<label><input type="checkbox" value="NA"> Namibia · NA</label>
+<label><input type="checkbox" value="NR"> Nauru · NR</label>
+<label><input type="checkbox" value="NP"> Nepal · NP</label>
+<label><input type="checkbox" value="NL"> Netherlands · NL</label>
+<label><input type="checkbox" value="NC"> New Caledonia · NC</label>
+<label><input type="checkbox" value="NZ"> New Zealand · NZ</label>
+<label><input type="checkbox" value="NI"> Nicaragua · NI</label>
+<label><input type="checkbox" value="NE"> Niger · NE</label>
+<label><input type="checkbox" value="NG"> Nigeria · NG</label>
+<label><input type="checkbox" value="NU"> Niue · NU</label>
+<label><input type="checkbox" value="NF"> Norfolk Island · NF</label>
+<label><input type="checkbox" value="MK"> North Macedonia · MK</label>
+<label><input type="checkbox" value="MP"> Northern Mariana Islands · MP</label>
+<label><input type="checkbox" value="NO"> Norway · NO</label>
+<label><input type="checkbox" value="OM"> Oman · OM</label>
+<label><input type="checkbox" value="PK"> Pakistan · PK</label>
+<label><input type="checkbox" value="PW"> Palau · PW</label>
+<label><input type="checkbox" value="PS"> Palestine, State of · PS</label>
+<label><input type="checkbox" value="PA"> Panama · PA</label>
+<label><input type="checkbox" value="PG"> Papua New Guinea · PG</label>
+<label><input type="checkbox" value="PY"> Paraguay · PY</label>
+<label><input type="checkbox" value="PE"> Peru · PE</label>
+<label><input type="checkbox" value="PH"> Philippines · PH</label>
+<label><input type="checkbox" value="PN"> Pitcairn · PN</label>
+<label><input type="checkbox" value="PL"> Poland · PL</label>
+<label><input type="checkbox" value="PT"> Portugal · PT</label>
+<label><input type="checkbox" value="PR"> Puerto Rico · PR</label>
+<label><input type="checkbox" value="QA"> Qatar · QA</label>
+<label><input type="checkbox" value="RO"> Romania · RO</label>
+<label><input type="checkbox" value="RU"> Russian Federation · RU</label>
+<label><input type="checkbox" value="RW"> Rwanda · RW</label>
+<label><input type="checkbox" value="RE"> Réunion · RE</label>
+<label><input type="checkbox" value="BL"> Saint Barthélemy · BL</label>
+<label><input type="checkbox" value="SH"> Saint Helena, Ascension and Tristan da Cunha · SH</label>
+<label><input type="checkbox" value="KN"> Saint Kitts and Nevis · KN</label>
+<label><input type="checkbox" value="LC"> Saint Lucia · LC</label>
+<label><input type="checkbox" value="MF"> Saint Martin (French part) · MF</label>
+<label><input type="checkbox" value="PM"> Saint Pierre and Miquelon · PM</label>
+<label><input type="checkbox" value="VC"> Saint Vincent and the Grenadines · VC</label>
+<label><input type="checkbox" value="WS"> Samoa · WS</label>
+<label><input type="checkbox" value="SM"> San Marino · SM</label>
+<label><input type="checkbox" value="ST"> Sao Tome and Principe · ST</label>
+<label><input type="checkbox" value="SA"> Saudi Arabia · SA</label>
+<label><input type="checkbox" value="SN"> Senegal · SN</label>
+<label><input type="checkbox" value="RS"> Serbia · RS</label>
+<label><input type="checkbox" value="SC"> Seychelles · SC</label>
+<label><input type="checkbox" value="SL"> Sierra Leone · SL</label>
+<label><input type="checkbox" value="SG"> Singapore · SG</label>
+<label><input type="checkbox" value="SX"> Sint Maarten (Dutch part) · SX</label>
+<label><input type="checkbox" value="SK"> Slovakia · SK</label>
+<label><input type="checkbox" value="SI"> Slovenia · SI</label>
+<label><input type="checkbox" value="SB"> Solomon Islands · SB</label>
+<label><input type="checkbox" value="SO"> Somalia · SO</label>
+<label><input type="checkbox" value="ZA"> South Africa · ZA</label>
+<label><input type="checkbox" value="GS"> South Georgia and the South Sandwich Islands · GS</label>
+<label><input type="checkbox" value="SS"> South Sudan · SS</label>
+<label><input type="checkbox" value="ES"> Spain · ES</label>
+<label><input type="checkbox" value="LK"> Sri Lanka · LK</label>
+<label><input type="checkbox" value="SD"> Sudan · SD</label>
+<label><input type="checkbox" value="SR"> Suriname · SR</label>
+<label><input type="checkbox" value="SJ"> Svalbard and Jan Mayen · SJ</label>
+<label><input type="checkbox" value="SE"> Sweden · SE</label>
+<label><input type="checkbox" value="CH"> Switzerland · CH</label>
+<label><input type="checkbox" value="SY"> Syrian Arab Republic · SY</label>
+<label><input type="checkbox" value="TW"> Taiwan, Province of China · TW</label>
+<label><input type="checkbox" value="TJ"> Tajikistan · TJ</label>
+<label><input type="checkbox" value="TZ"> Tanzania, United Republic of · TZ</label>
+<label><input type="checkbox" value="TH"> Thailand · TH</label>
+<label><input type="checkbox" value="TL"> Timor-Leste · TL</label>
+<label><input type="checkbox" value="TG"> Togo · TG</label>
+<label><input type="checkbox" value="TK"> Tokelau · TK</label>
+<label><input type="checkbox" value="TO"> Tonga · TO</label>
+<label><input type="checkbox" value="TT"> Trinidad and Tobago · TT</label>
+<label><input type="checkbox" value="TN"> Tunisia · TN</label>
+<label><input type="checkbox" value="TM"> Turkmenistan · TM</label>
+<label><input type="checkbox" value="TC"> Turks and Caicos Islands · TC</label>
+<label><input type="checkbox" value="TV"> Tuvalu · TV</label>
+<label><input type="checkbox" value="TR"> Türkiye · TR</label>
+<label><input type="checkbox" value="UG"> Uganda · UG</label>
+<label><input type="checkbox" value="UA"> Ukraine · UA</label>
+<label><input type="checkbox" value="AE"> United Arab Emirates · AE</label>
+<label><input type="checkbox" value="GB"> United Kingdom · GB</label>
+<label><input type="checkbox" value="US"> United States · US</label>
+<label><input type="checkbox" value="UM"> United States Minor Outlying Islands · UM</label>
+<label><input type="checkbox" value="UY"> Uruguay · UY</label>
+<label><input type="checkbox" value="UZ"> Uzbekistan · UZ</label>
+<label><input type="checkbox" value="VU"> Vanuatu · VU</label>
+<label><input type="checkbox" value="VE"> Venezuela, Bolivarian Republic of · VE</label>
+<label><input type="checkbox" value="VN"> Viet Nam · VN</label>
+<label><input type="checkbox" value="VG"> Virgin Islands, British · VG</label>
+<label><input type="checkbox" value="VI"> Virgin Islands, U.S. · VI</label>
+<label><input type="checkbox" value="WF"> Wallis and Futuna · WF</label>
+<label><input type="checkbox" value="EH"> Western Sahara · EH</label>
+<label><input type="checkbox" value="YE"> Yemen · YE</label>
+<label><input type="checkbox" value="ZM"> Zambia · ZM</label>
+<label><input type="checkbox" value="ZW"> Zimbabwe · ZW</label>
+<label><input type="checkbox" value="AX"> Åland Islands · AX</label></div>
+<textarea readonly aria-label="Server setting">IPFLY_BLOCK_COUNTRIES=</textarea>
+<script>
+const choices = Array.from(document.querySelectorAll('label'));
+const output = document.querySelector('textarea');
+function update(){
+  output.value = 'IPFLY_BLOCK_COUNTRIES='+choices.filter(el=>el.firstElementChild.checked).map(el=>el.firstElementChild.value).join(',');
+}
+document.addEventListener('change',update);
+document.querySelector('button').onclick=()=>{choices.forEach(el=>el.firstElementChild.checked=false);update();};
+document.querySelector('[type=search]').oninput=e=>choices.forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+output.onclick=()=>output.select();
+update();
+</script></html>

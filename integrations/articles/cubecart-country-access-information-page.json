@@ -1,0 +1,27 @@
+{
+    "id": "f7a1f42def2720b9",
+    "slug": "cubecart-country-access-information-page",
+    "views": 0,
+    "title": "Send CubeCart visitors to a regional information page",
+    "content": "<p>When a catalog is unavailable in a visitor’s region, a short page with delivery information and a contact link is often more useful than a blank error page. CubeCart’s IPFly integration lets you choose a local destination and retain a plain-text fallback.</p>\n<h2>Prepare a destination before enabling the rule</h2>\n<p>Create a simple local page such as <code>/region-info</code>. Verify that it opens directly as a guest, works without a session and sits outside any other regional redirect. Keep the page useful even when the visitor’s country is unknown.</p>\n<h2>Install the hook snippet</h2>\n<ol><li>On a CubeCart 6.x test store, merge the package’s <code>includes/</code> files into the store root. Use a compatible PHP 8.1+ runtime with cURL.</li><li>Open <strong>Manage Hooks → Code Snippets</strong>. Create a snippet with a unique ID and use <code>controller.index</code> as the trigger.</li><li>Copy the contents of <code>controller.index.txt</code>. Ensure the opening PHP tag occurs only once. Enable the snippet and clear the CubeCart cache.</li></ol>\n<p>Set a dedicated <code>IPFLY_TOKEN</code> in the PHP worker environment. Open <code>countries.html</code> locally to select country codes. These settings illustrate one test market.</p>\n<pre><code>IPFLY_BLOCK_COUNTRIES=CA\nIPFLY_DENY_PATH=/region-info\nIPFLY_BLOCK_MESSAGE=Please contact our store for delivery options.</code></pre>\n<h2>Follow the whole request</h2>\n<p>Try a product URL and a search page from a matching test network. Inspect the first response and the final destination. If the redirect cannot be used, check the 403 message. Remove the optional path on staging to test the plain-text response directly.</p>\n<p>Use another network to confirm that ordinary catalog pages still load. A cached regional response can affect the wrong customer, so bypass shared caches for the affected pages. To roll back, clear the country list, reload the workers and disable the snippet before removing its helper files.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#cubecart\">Catalog Access</a> · <a href=\"/assets/downloads/ipfly-cubecart-1.0.0.zip\">Download Catalog Access ZIP</a></li></ul>",
+    "excerpt": "Connect the IPFly controller.index snippet in CubeCart 6, choose a local information page or a 403 response and check for redirect loops on staging.",
+    "cover_image": "/billing/img-api.php?text=CubeCart&subtitle=Catalog+access&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "CubeCart",
+        "CubeCart 6",
+        "Country rules",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "CubeCart Country Rules and Regional Information Pages",
+    "seo_desc": "Connect the IPFly controller.index snippet in CubeCart 6, choose a local information page or a 403 response and check for redirect loops on staging.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

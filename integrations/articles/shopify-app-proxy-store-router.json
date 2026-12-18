@@ -1,0 +1,28 @@
+{
+    "id": "d456b461c24932c2",
+    "slug": "shopify-app-proxy-store-router",
+    "views": 0,
+    "title": "Build a Shopify regional store prompt with Liquid and an app proxy",
+    "content": "<p>A shopper opens your homepage from a Canadian network. A small invitation to visit the Canadian store can save a few clicks. It also leaves room for someone buying a gift abroad to stay in the current store.</p>\n<p>The IPFly Regional Store Router is a starter for a custom Shopify app. It has two pieces. A Liquid snippet displays the suggestion, and a PHP backend handles the signed proxy request and chooses a destination. The IPFly key belongs on the backend.</p>\n<h2>Connect the proxy in a test store</h2>\n<p>Use an installed app with the <code>write_app_proxy</code> scope and a duplicate theme. Host the contents of <code>backend/</code> at an HTTPS endpoint running PHP 8.1+ with cURL. The packaged example uses this app configuration.</p>\n<pre><code>[app_proxy]\nurl = \"https://app.example.com/ipfly/\"\nprefix = \"apps\"\nsubpath = \"ipfly\"</code></pre>\n<p>Replace the example URL with your backend. The storefront path becomes <code>/apps/ipfly</code>. Set <code>SHOPIFY_API_SECRET</code>, the permanent <code>IPFLY_SHOP</code> hostname and <code>IPFLY_TOKEN</code> in the server environment. Keep signature verification enabled. Only accept the forwarded visitor address at the trusted proxy boundary.</p>\n<h2>Choose the destination</h2>\n<p>Add <code>IPFLY_ROUTES</code> on the backend. This example assumes both routes already exist on the store.</p>\n<pre><code>[{\"country\":\"US\",\"state\":\"CA\",\"to\":\"/pages/california\"},\n {\"country\":\"CA\",\"to\":\"/en-ca\"}]</code></pre>\n<p>The first rule describes California. The second describes Canada. Keep paths on the current store and order any more specific rules ahead of broader ones.</p>\n<h2>Render the prompt</h2>\n<p>Copy <code>snippets/ipfly-market.liquid</code> into the duplicate theme. Render it once in <code>layout/theme.liquid</code> using the supplied snippet name.</p>\n<pre><code>{% render 'ipfly-market' %}</code></pre>\n<p>Leave <code>automatic</code> set to <code>false</code> for the first test. Check acceptance, dismissal and an unmatched visitor. The snippet uses session storage to limit prompts, so use a fresh session when repeating a test.</p>\n<p>A working prompt changes the destination. Check the destination’s actual price display and country selector separately in Shopify Markets. Keep the manual selector available if the proxy request fails.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#shopify\">Regional Store Router</a> · <a href=\"/assets/downloads/ipfly-shopify-1.0.0.zip\">Download Regional Store Router ZIP</a></li></ul>\n<p>For the difference between detecting a country and choosing a currency, read <a href=\"/billing/blog-post?slug=shopify-country-currency-detection-ipfly\">Shopify country and currency detection</a>.</p>",
+    "excerpt": "Connect a Liquid snippet to a signed Shopify app proxy, suggest a local storefront by country or state and test the manual choice before enabling redirects.",
+    "cover_image": "/billing/img-api.php?text=Shopify&subtitle=Regional+store+prompt&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Shopify",
+        "Shopify Markets",
+        "Liquid",
+        "App proxy",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Shopify Regional Store Routing with an App Proxy",
+    "seo_desc": "Connect a Liquid snippet to a signed Shopify app proxy, suggest a local storefront by country or state and test the manual choice before enabling redirects.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

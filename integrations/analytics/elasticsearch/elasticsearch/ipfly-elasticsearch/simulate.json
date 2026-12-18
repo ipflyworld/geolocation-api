@@ -1,0 +1,16 @@
+{
+  "docs": [
+    {
+      "_source": {
+        "source": {
+          "ip": "8.8.8.8"
+        }
+      }
+    },
+    {
+      "_source": {
+        "message": "No source address"
+      }
+    }
+  ]
+}

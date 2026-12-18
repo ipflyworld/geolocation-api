@@ -1,0 +1,28 @@
+{
+    "id": "bd0968d96d28e3a1",
+    "slug": "drupal-visitor-country-service",
+    "views": 0,
+    "title": "How to suggest a regional help page in Drupal 10 and 11",
+    "content": "<p>A help page links to different return instructions for Canada and the rest of the world. The article itself is identical. Drupal can keep one article and change a small suggestion near the return form.</p>\n<p>The IPFly Visitor Country module exposes a service called <code>ipfly.country</code>. It returns a two-letter country code when available. Build the default experience first so someone using a private network can still find the instructions.</p>\n<h2>Enable the module</h2>\n<ol><li>Extract the <code>ipfly</code> directory into <code>web/modules/custom</code> or the equivalent <code>modules/custom</code> beneath your Drupal root.</li><li>Set <code>IPFLY_TOKEN</code> in the environment of the PHP process that serves the site. Add the assignment below to <code>sites/default/settings.php</code>.</li><li>Open <strong>Extend</strong>, enable IPFly Visitor Country and rebuild Drupal’s caches.</li></ol>\n<pre><code>$settings['ipfly_token'] = getenv('IPFLY_TOKEN');</code></pre>\n<h2>Choose the link in a hook</h2>\n<p>Use dependency injection for a controller that already receives Drupal services. Inside a procedural hook, a direct service lookup lets you see the decision in two lines.</p>\n<pre><code>$country = \\Drupal::service('ipfly.country')-&gt;code();\n$helpPath = $country === 'CA' ? '/ca/returns' : '/returns';</code></pre>\n<p>Create those routes in your site first. The strict comparison covers an important case. A missing key, private address or failed lookup can yield <code>NULL</code>. All three lead to the global help page.</p>\n<p>The first call makes the lookup within a Drupal request. If two components need the same country, they can reuse the service result. Calling a second API client from the template would waste quota.</p>\n<h2>Keep the cached article generic</h2>\n<p>A cached page assembled for a Canadian visitor could show the same regional link to everyone. Put the personalized link in an uncached response or a correctly varied placeholder. Leave a visible region selector on the page.</p>\n<p>Test through the same reverse proxy the site uses in production. Check the suggested link from two networks and once with the key missing on staging. When every visitor gets the global link, first check the PHP worker environment and Drupal’s trusted proxy configuration.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/cms#drupal\">Visitor Country</a> · <a href=\"/assets/downloads/ipfly-drupal-1.0.0.zip\">Download Visitor Country ZIP</a></li></ul>\n<p>See <a href=\"/documentation\">IPFly response fields</a> if your module also needs region or city.</p>",
+    "excerpt": "Use the ipfly.country service in a Drupal controller or hook, handle a missing country code and test a regional help link without sharing it through cache.",
+    "cover_image": "/billing/img-api.php?text=Drupal&subtitle=Visitor+country+service&color=green&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Drupal",
+        "Drupal 10",
+        "Drupal 11",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Drupal IP Geolocation with the IPFly Country Service",
+    "seo_desc": "Use the ipfly.country service in a Drupal controller or hook, handle a missing country code and test a regional help link without sharing it through cache.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

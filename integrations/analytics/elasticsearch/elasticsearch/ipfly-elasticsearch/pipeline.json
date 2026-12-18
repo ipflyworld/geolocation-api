@@ -1,0 +1,23 @@
+{
+  "description": "IPFly exact address enrichment",
+  "processors": [
+    {
+      "enrich": {
+        "policy_name": "ipfly-hosts-v1",
+        "field": "source.ip",
+        "target_field": "ipfly",
+        "ignore_missing": true,
+        "override": false,
+        "on_failure": [
+          {
+            "append": {
+              "field": "tags",
+              "value": "ipfly_enrich_failed",
+              "allow_duplicates": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

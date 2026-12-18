@@ -1,0 +1,28 @@
+{
+    "id": "d4d509dcf35e66f8",
+    "slug": "yii2-geolocation-application-components",
+    "views": 0,
+    "title": "Register IP geolocation as a Yii 2 application component",
+    "content": "<p>A Yii application has a public events calendar and a private account review screen. The calendar needs a country suggestion. The review screen may need proxy indicators. Two named components let each controller request only the data its page uses.</p>\n<h2>Register the services in the web configuration</h2>\n<p>Use Yii 2.x with PHP 8.2+ and cURL. Copy <code>IpflyGeo.php</code> and <code>IpflySecurity.php</code> into <code>components/</code>. The example assumes the standard <code>app</code> namespace. Adjust both class references if your application uses another namespace.</p>\n<p>Add these entries inside the existing <code>components</code> array in <code>config/web.php</code>. Preserve the current database, request and other component definitions.</p>\n<pre><code>'ipflyGeo' =&gt; \\app\\components\\IpflyGeo::class,\n'ipflySecurity' =&gt; \\app\\components\\IpflySecurity::class,</code></pre>\n<p>Provide <code>IPFLY_TOKEN</code> in the web process environment. A successful console check only tells you what that shell can read.</p>\n<h2>Suggest the calendar without saving a preference</h2>\n<pre><code>$ip = Yii::$app-&gt;request-&gt;userIP;\n$geo = Yii::$app-&gt;ipflyGeo-&gt;lookup($ip);\n$country = $geo['country_code2'] ?? null;\n$calendar = $country === 'DE' ? 'germany' : 'global';</code></pre>\n<p>Use the suggestion only while the user has no selected calendar. A German network can serve people interested in events anywhere. Keep regional fragments outside a shared cache unless the result varies correctly.</p>\n<h2>Tell configuration errors from empty data</h2>\n<p>If Yii cannot find <code>ipflyGeo</code>, check the component ID, namespace and web configuration file first. If the call succeeds but returns an empty array, check the PHP environment, trusted proxies and whether the test address is public.</p>\n<p>In your private review action, read <code>Yii::$app-&gt;ipflySecurity-&gt;lookup($ip)</code> using that request’s address. Preserve a missing <code>is_proxy</code> as <code>null</code>. Compare a missing field with a fixture that explicitly contains <code>false</code> so the UI can distinguish “unknown” from “no proxy reported.”</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#yii-geo\">Yii Geolocation</a> · <a href=\"/assets/downloads/ipfly-yii-geo-1.0.0.zip\">Download Yii Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#yii-security\">Yii Security</a> · <a href=\"/assets/downloads/ipfly-yii-security-1.0.0.zip\">Download Yii Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Configure IPFly in Yii 2, read the visitor country through a named component and diagnose empty results separately from component registration errors.",
+    "cover_image": "/billing/img-api.php?text=Yii&subtitle=Application+components&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Yii",
+        "PHP",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Yii 2 IP Geolocation and Proxy Signal Components",
+    "seo_desc": "Configure IPFly in Yii 2, read the visitor country through a named component and diagnose empty results separately from component registration errors.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

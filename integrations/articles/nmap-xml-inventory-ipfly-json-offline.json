@@ -1,0 +1,28 @@
+{
+    "id": "4a7c050fb2b2bce1",
+    "slug": "nmap-xml-inventory-ipfly-json-offline",
+    "views": 0,
+    "title": "Match a saved Nmap inventory with IPFly JSON offline",
+    "content": "<p>You have an approved inventory of your organization’s assets and an IPFly export from an earlier review. A spreadsheet comparison shows gaps. Some addresses never appeared in the export. Others were present but had no security data. Those cases deserve different labels.</p>\n<p>The two IPFly report packages read saved files locally. They only use address entries from the inventory. They do not run Nmap, contact assets or make IPFly requests.</p>\n<h2>Start with the fictional records</h2>\n<p>Extract Inventory Locations and Inventory Security into separate directories. Each contains a Python script called <code>report.py</code>, a sample <code>inventory.xml</code> and a sample <code>results.json</code>. Use Python 3.10+ and run each example from the corresponding directory. Choose fresh output filenames because shell redirection replaces an existing file.</p>\n<pre><code>python report.py inventory.xml results.json &gt; locations.json</code></pre>\n<p>From the security package’s directory, run the second report.</p>\n<pre><code>python report.py inventory.xml results.json &gt; signals.json</code></pre>\n<h2>Read the match and the value separately</h2>\n<p>The supplied inventory has three addresses. Only two have matching JSON records. Find <code>192.0.2.1</code> in the security output. Its example includes <code>is_proxy</code> set to <code>false</code> and lacks <code>is_tor</code>. The absence of the Tor field cannot be counted as a negative result.</p>\n<p>For <code>192.0.2.2</code>, the sample has no corresponding lookup at all. The report records <code>matched</code> as <code>false</code>. A record with <code>matched</code> set to <code>true</code> and an empty data group tells you that the address exists but the selected fields are unavailable.</p>\n<h2>Repeat with your own approved inventory</h2>\n<p>Use UTF-8 files up to 8 MiB each. Keep the nested structure of the IPFly export and use one successful result per address. The report accepts a single object, an array or a results collection. Remove duplicate lookup records first.</p>\n<p>Compare the dates of the two exports before interpreting a mismatch. An address can change owners between snapshots. Store both inputs and the report with the same access restrictions as the original inventory.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#nmap-geo\">Inventory Locations</a> · <a href=\"/assets/downloads/ipfly-nmap-geo-1.0.0.zip\">Download Inventory Locations ZIP</a></li>\n<li><a href=\"/extensions/others#nmap-security\">Inventory Security</a> · <a href=\"/assets/downloads/ipfly-nmap-security-1.0.0.zip\">Download Inventory Security ZIP</a></li></ul>",
+    "excerpt": "Join an existing Nmap XML file with saved IPFly JSON using Python. Distinguish an unmatched address from a missing VPN flag or a reported false value.",
+    "cover_image": "/billing/img-api.php?text=Nmap&subtitle=Offline+inventory+reports&color=teal&w=1200&h=630",
+    "category": "Security",
+    "tags": [
+        "Nmap",
+        "Inventory",
+        "XML",
+        "JSON",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Offline Nmap XML and IPFly JSON Inventory Reports",
+    "seo_desc": "Join an existing Nmap XML file with saved IPFly JSON using Python. Distinguish an unmatched address from a missing VPN flag or a reported false value.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

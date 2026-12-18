@@ -1,0 +1,28 @@
+{
+    "id": "b6e69aeab012cc44",
+    "slug": "fastapi-ip-geolocation-request-state",
+    "views": 0,
+    "title": "Scope FastAPI geolocation middleware to the routes that need it",
+    "content": "<p>A store API serves product pages, checkout helpers and a health endpoint. The product page needs a country suggestion. A health probe running every few seconds has no use for one. Choosing the middleware path carefully matters more than saving a few lines in the handler.</p>\n<h2>Install after creating the application</h2>\n<p>Use Python 3.13+ and FastAPI 0.115+. Copy <code>ipfly_geo.py</code> and <code>ipfly_security.py</code> next to your application module and set <code>IPFLY_TOKEN</code> for the server process. In an existing project, reuse your current <code>app</code> instance.</p>\n<pre><code>from fastapi import FastAPI, Request\nimport ipfly_geo\nimport ipfly_security\n\napp = FastAPI()\nipfly_geo.install(app, paths=[\"/shop\"])\nipfly_security.install(app, paths=[\"/shop/review\"])\n\n@app.get(\"/shop\")\nasync def shop(request: Request):\n    country = request.state.ipfly_geo.get(\"country_code2\")\n    return {\"edition\": \"canada\" if country == \"CA\" else \"global\"}</code></pre>\n<h2>Trace three paths</h2>\n<p>A request to <code>/shop</code> asks for geography. A request to <code>/shop/review</code> matches both prefixes. Registering both modules on the same application lets them share one lookup on that overlap. A request to <code>/health</code> matches neither, so the dictionaries are empty.</p>\n<p>The prefix covers child paths and all HTTP methods. If a busy webhook also lives below <code>/shop</code>, narrow the prefix to the actual routes you want to enrich.</p>\n<h2>Read the result in a dependency</h2>\n<p>An internal review dependency can use <code>request.state.ipfly_security.get(\"is_vpn\")</code>. Preserve <code>None</code> as unavailable. Pass a small decision to the rest of the application and avoid exposing the full security object to public clients.</p>\n<p>The explicit <code>lookup(ip)</code> helper is synchronous. Reading the populated request state avoids making another blocking call in an async handler. Verify the route matrix with a mocked response and count outbound calls before testing with a real key.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/framework#fastapi-geo\">FastAPI Geolocation</a> · <a href=\"/assets/downloads/ipfly-fastapi-geo-1.0.0.zip\">Download FastAPI Geolocation ZIP</a></li>\n<li><a href=\"/extensions/framework#fastapi-security\">FastAPI Security</a> · <a href=\"/assets/downloads/ipfly-fastapi-security-1.0.0.zip\">Download FastAPI Security ZIP</a></li></ul>\n<p>Review the <a href=\"/documentation\">IPFly field reference</a> for the location and security fields available on your plan.</p>",
+    "excerpt": "Install the IPFly FastAPI middleware on selected paths, share one lookup between location and security modules and check which requests use quota.",
+    "cover_image": "/billing/img-api.php?text=FastAPI&subtitle=Middleware+and+state&color=blue&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "FastAPI",
+        "Python",
+        "IP geolocation",
+        "VPN detection",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "FastAPI IP Geolocation with request.state",
+    "seo_desc": "Install the IPFly FastAPI middleware on selected paths, share one lookup between location and security modules and check which requests use quota.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

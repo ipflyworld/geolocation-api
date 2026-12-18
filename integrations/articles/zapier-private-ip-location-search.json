@@ -1,0 +1,28 @@
+{
+    "id": "760b715c52b6355a",
+    "slug": "zapier-private-ip-location-search",
+    "views": 0,
+    "title": "Add a Find IP Location search to a private Zapier integration",
+    "content": "<p>A contact form creates a spreadsheet row. You want to suggest a country and time zone for a follow-up, but a visitor may already have supplied both. A search step between the trigger and the spreadsheet action can fill just the blanks.</p>\n<p>The IPFly ZIP contains source for a private Zapier CLI integration. You deploy it to your own developer account and connect your key through the app’s authentication screen.</p>\n<h2>Validate the project locally</h2>\n<p>Extract the ZIP into a directory of its own. The packaged project targets Node.js 22 and uses Zapier Platform Core 19.4.0. From the folder containing <code>package.json</code>, install the matching CLI and validate the project.</p>\n<pre><code>npm install -g zapier-platform-cli@19.4.0\nnpm install\nzapier-platform validate --without-style</code></pre>\n<p>Local validation checks the integration definition. It cannot tell you whether the key has quota or whether a form supplied the correct field.</p>\n<h2>Connect a private integration</h2>\n<p>Use <code>zapier-platform login</code> to select the account. Register a new integration with <code>zapier-platform register</code> or link an existing one with <code>zapier-platform link</code>. Review the destination before using <code>zapier-platform push</code>.</p>\n<p>Create a test Zap and select <strong>Find IP Location</strong>. Connect a dedicated <a href=\"/billing/\">IPFly API key</a>. The connection check looks up <code>8.8.8.8</code> once. A search test uses another lookup.</p>\n<h2>Keep the form record as the primary key</h2>\n<p>Map a trusted public IP from the trigger. Inspect the result and choose <code>country_code2</code>, <code>currency_code</code> or <code>time_zone_name</code> for the corresponding empty columns. Keep the form’s submission ID as the row identifier. The search result’s own <code>id</code> is an IP address, and many people can share it.</p>\n<p>Test a contact with a country already entered and another with no country. The first should retain the submitted value. Send missing results to a manual queue and review which fields are retained in Zap history.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#zapier\">Find IP Location</a> · <a href=\"/assets/downloads/ipfly-zapier-1.0.0.zip\">Download Find IP Location ZIP</a></li></ul>\n<p>For code-based workflow steps, compare <a href=\"/billing/blog-post?slug=pipedream-ip-geolocation-security-steps\">Pipedream’s location and security integrations</a>.</p>",
+    "excerpt": "Validate the IPFly Zapier CLI project, connect a key and map country, currency and time zone into a spreadsheet without losing the original record ID.",
+    "cover_image": "/billing/img-api.php?text=Zapier&subtitle=Private+search+action&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Zapier",
+        "Zapier CLI",
+        "Workflow automation",
+        "IP lookup",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Zapier IP Geolocation with a Private Search Action",
+    "seo_desc": "Validate the IPFly Zapier CLI project, connect a key and map country, currency and time zone into a spreadsheet without losing the original record ID.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

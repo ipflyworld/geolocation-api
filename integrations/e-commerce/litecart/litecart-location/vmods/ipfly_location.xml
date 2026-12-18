@@ -1,0 +1,23 @@
+<vmod>
+  <name>IPFly Visitor Location</name><version>1.0.0</version><author>IPFly</author>
+  <file name="pages/regional_settings.inc.php"><operation method="top"><insert><![CDATA[<?php
+(static function () {
+    $store = require FS_DIR_APP.'includes/ipfly/ipfly_location.php';
+    
+    if (!$store->page() || headers_sent()) return;
+    header('Cache-Control: private, no-store');
+    $data = $store->locate(null,true);
+    if (!$data) return;
+    $fields = ['country_name'=>'Country','state_prov'=>'Region','city'=>'City','zipcode'=>'Postal code','latitude'=>'Latitude','longitude'=>'Longitude','time_zone.name'=>'Time zone'];
+    if (getenv('IPFLY_DISPLAY_IP') === '1') {
+        $data['ip'] = $store->ip();
+        $fields = ['ip'=>'IP address'] + $fields;
+    }
+    echo '<section aria-label="Approximate location"><h3>Approximate location</h3><dl>';
+    foreach ($fields as $key=>$label) {
+        if (($data[$key] ?? '') !== '') echo '<dt>'.$label.'</dt><dd>'.htmlspecialchars($data[$key],ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8').'</dd>';
+    }
+    echo '</dl></section>';
+})();
+?>]]></insert></operation></file>
+</vmod>

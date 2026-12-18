@@ -1,0 +1,5 @@
+services:
+  ipfly.country:
+    class: Drupal\ipfly\VisitorCountry
+    arguments: ['@request_stack', '@http_client']
+    public: true

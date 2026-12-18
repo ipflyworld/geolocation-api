@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "IPFly Site Location",
+  "version": "1.0.0",
+  "description": "Look up one public address for the active site on demand with your IPFly key.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IPFly Site Location"
+  },
+  "permissions": [
+    "activeTab",
+    "dns"
+  ],
+  "host_permissions": [
+    "https://ipfly.world/*"
+  ]
+}

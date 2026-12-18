@@ -1,0 +1,27 @@
+{
+    "id": "d03ed6e77b9a14f7",
+    "slug": "opencart-product-country-redirect",
+    "views": 0,
+    "title": "Redirect one OpenCart product to a regional collection",
+    "content": "<p>An old product link still gets traffic in Canada, where a different collection is available. Redirecting the entire storefront would interrupt shoppers browsing unrelated products. A rule tied to one product ID keeps the change small enough to test.</p>\n<p>The IPFly Product Redirect package targets the stock OpenCart 3.0.4.1 product controller. A modified controller can change where the extension is inserted, so check the modification log after installation.</p>\n<h2>Install the original archive</h2>\n<p>Keep the <code>.ocmod.zip</code> filename intact. Upload it using <strong>Extensions → Installer</strong>, then refresh Modifications. Check that your installation supports PHP 8.1+ with cURL. Set <code>IPFLY_TOKEN</code> for the PHP worker.</p>\n<h2>Start with one product and one path</h2>\n<p>Find the numeric ID in your store and create the destination collection first. Put the following JSON in the server environment variable <code>IPFLY_ROUTES</code>, substituting your own values.</p>\n<pre><code>[{\"product\":42,\"country\":\"CA\",\"to\":\"/canada/collection\"}]</code></pre>\n<p>Keep <code>42</code> as a JSON number. A quoted string will fail the strict product comparison. The destination must be a local path starting with a slash. Avoid full URLs, query strings and destinations that send shoppers back to the same product.</p>\n<h2>Why did the second test stay on the product?</h2>\n<p>The helper sets an <code>ipfly_route</code> cookie for 30 seconds to prevent repeated automatic routing. A second test in the same browser can fall inside that window. Wait for it to expire or start a new browser session before changing the rule.</p>\n<p>Try a different product from the same network and the original product from another country. Both should keep the normal product page. If every request bypasses the rule, check full-page caching and the modification log.</p>\n<p>Set the rules to <code>[]</code> to stop routing. Disable the modification and refresh its cache before removing the files.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/e-commerce#opencart\">Product Redirect</a> · <a href=\"/assets/downloads/ipfly-opencart-1.0.0.ocmod.zip\">Download Product Redirect ZIP</a></li></ul>",
+    "excerpt": "Install the IPFly OCMOD package for OpenCart 3.0.4.1, match one product ID and diagnose a redirect that works only once during testing.",
+    "cover_image": "/billing/img-api.php?text=OpenCart&subtitle=Product+redirects&color=orange&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "OpenCart",
+        "OCMOD",
+        "Country redirect",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "OpenCart Product Redirects by Country",
+    "seo_desc": "Install the IPFly OCMOD package for OpenCart 3.0.4.1, match one product ID and diagnose a redirect that works only once during testing.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

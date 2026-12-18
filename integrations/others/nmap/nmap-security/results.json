@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "ip": "192.0.2.1",
+      "country_code2": "CA",
+      "state_prov": "Ontario",
+      "city": "Ottawa",
+      "asn": {
+        "asn": 64500
+      },
+      "security": {
+        "is_proxy": false,
+        "is_datacenter": true
+      }
+    },
+    {
+      "ip": "2001:db8::1",
+      "country_code2": "DE",
+      "security": {
+        "is_vpn": true
+      }
+    }
+  ]
+}

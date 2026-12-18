@@ -1,0 +1,28 @@
+{
+    "id": "c422f04622d2dff3",
+    "slug": "pipedream-ip-geolocation-security-steps",
+    "views": 0,
+    "title": "Route Pipedream events by country and handle missing VPN data",
+    "content": "<p>A support form creates a Pipedream event. Your queue needs a suggested region, while an internal review step sometimes needs network information. Running both lookups for every event would spend quota even when the second result goes unused.</p>\n<p>IPFly provides two independent Node.js steps. Start with Location Step and add Security Step only on the branch that needs the extra information.</p>\n<h2>Choose the right input</h2>\n<p>For a manual test, use a public address in a simple event body.</p>\n<pre><code>{\"ip\":\"8.8.8.8\"}</code></pre>\n<p>Create <code>IPFLY_TOKEN</code> as a project secret. Copy the complete <code>step.mjs</code> from the location ZIP into a Node.js code step with fetch support. Map its <strong>Public IP address</strong> input using the event picker. For this example the expression is below.</p>\n<pre><code>{{steps.trigger.event.body.ip}}</code></pre>\n<p>A production workflow should use a trusted field captured by your own application. Do not base a sensitive decision on an address typed into a public form.</p>\n<h2>Map the result to the next step</h2>\n<p>Test the step and inspect its returned object. Map <code>country_code2</code> into a region field and <code>time_zone_name</code> into a scheduling field. The helper flattens nested keys, so searching for <code>time_zone.name</code> in the step output can be misleading.</p>\n<p>Keep the original ticket ID from the trigger. If the country is missing, send the ticket to a general queue and preserve that ID for follow-up.</p>\n<h2>Handle missing security data</h2>\n<p>Add the security ZIP’s <code>step.mjs</code> as a second step on the relevant branch. Use a plan that includes security data. An explicit <code>is_vpn</code> value of <code>false</code> differs from a missing flag. If there are no boolean indicators, the step raises an error. Configure a fallback path for that failure.</p>\n<p>Test each branch with a sample event and inspect the retained history. Limit access to workflow inputs, avoid printing secrets and protect the trigger from unnecessary calls.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/others#pipedream-geo\">Location Step</a> · <a href=\"/assets/downloads/ipfly-pipedream-geo-1.0.0.zip\">Download Location Step ZIP</a></li>\n<li><a href=\"/extensions/others#pipedream-security\">Security Step</a> · <a href=\"/assets/downloads/ipfly-pipedream-security-1.0.0.zip\">Download Security Step ZIP</a></li></ul>\n<p>If you prefer a visual search action, see <a href=\"/billing/blog-post?slug=zapier-private-ip-location-search\">the private Zapier integration</a>.</p>",
+    "excerpt": "Map an event IP into a Pipedream Node.js step, pass country and time zone fields downstream and distinguish a missing security result from false.",
+    "cover_image": "/billing/img-api.php?text=Pipedream&subtitle=Workflow+steps&color=teal&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "Pipedream",
+        "Node.js",
+        "Workflow automation",
+        "IP geolocation",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "Pipedream IP Geolocation and Security Workflow Steps",
+    "seo_desc": "Map an event IP into a Pipedream Node.js step, pass country and time zone fields downstream and distinguish a missing security result from false.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

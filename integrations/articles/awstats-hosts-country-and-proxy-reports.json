@@ -1,0 +1,28 @@
+{
+    "id": "2f896858ac112e72",
+    "slug": "awstats-hosts-country-and-proxy-reports",
+    "views": 0,
+    "title": "Add country and proxy details to the AWStats Hosts report",
+    "content": "<p>A busy row in the AWStats Hosts table can raise two different questions. Which country is associated with that address? Did the network have a reported proxy or VPN signal? IPFly provides two plugins that read locally prepared JSON files to answer those questions.</p>\n<p>Host Locations adds geography, postal code and time zone. Host Signals includes location and available network security flags. Choose one to start. The snapshot builder in each ZIP has the same filename, so extract the packages into separate folders.</p>\n<h2>Build the right snapshot</h2>\n<p>Use Python 3.13+ and a private directory readable by the report process. The input can contain one address per line or a whitespace-separated access log with the client IP in the first column. Confirm that this column holds the client address you intend to analyze.</p>\n<p>Set <code>IPFLY_TOKEN</code> in the builder’s environment. From the Host Locations directory, run a limited sample.</p>\n<pre><code>python3 prepare.py access.log /var/lib/ipfly/geo.json --limit 25</code></pre>\n<p>Copy <code>ipflygeo.pm</code> into your AWStats plugins directory. Add the following lines to the site configuration and reload Hosts or regenerate the static report.</p>\n<pre><code>DNSLookup=0\nLoadPlugin=\"ipflygeo /var/lib/ipfly/geo.json\"</code></pre>\n<h2>Use the security version</h2>\n<p>From the Host Signals package, use its own <code>prepare.py</code> with an output path ending in <code>signals.json</code>. Copy <code>ipflysignals.pm</code> and use the corresponding configuration with a key that can request security fields.</p>\n<pre><code>DNSLookup=0\nLoadPlugin=\"ipflysignals /var/lib/ipfly/signals.json\"</code></pre>\n<h2>Why does a host say Unknown?</h2>\n<p>The plugin matches literal addresses. A resolved hostname, an address outside the sample or a host added after the snapshot was built has no match. Check those cases before rebuilding a large file. Repeated page views read the existing snapshot locally.</p>\n<p>The builder’s summary counts matching input lines, including repeated hits. Twenty-five selected addresses can account for thousands of lines. Label the result as a sample and protect both files because they contain addresses.</p>\n<h2>Downloads and setup guides</h2>\n<ul><li><a href=\"/extensions/analytics#awstats-geo\">Host Locations</a> · <a href=\"/assets/downloads/ipfly-awstats-geo-1.0.0.zip\">Download Host Locations ZIP</a></li>\n<li><a href=\"/extensions/analytics#awstats-security\">Host Signals</a> · <a href=\"/assets/downloads/ipfly-awstats-security-1.0.0.zip\">Download Host Signals ZIP</a></li></ul>\n<p>Compare this with <a href=\"/billing/blog-post?slug=matomo-visit-signals-ip-geolocation\">Matomo’s visit-based report</a>.</p>",
+    "excerpt": "Build a private IPFly snapshot for AWStats, add country or VPN details to the Hosts table and diagnose Unknown entries without changing historical logs.",
+    "cover_image": "/billing/img-api.php?text=AWStats&subtitle=Hosts+report&color=purple&w=1200&h=630",
+    "category": "Coding",
+    "tags": [
+        "AWStats",
+        "Access logs",
+        "IP geolocation",
+        "Proxy signals",
+        "IPFly"
+    ],
+    "author": "IPFly",
+    "status": "published",
+    "read_time": 2,
+    "seo_title": "AWStats Host Geolocation and Proxy Reports",
+    "seo_desc": "Build a private IPFly snapshot for AWStats, add country or VPN details to the Hosts table and diagnose Unknown entries without changing historical logs.",
+    "likes": 0,
+    "dislikes": 0,
+    "helpful_yes": 0,
+    "helpful_no": 0,
+    "created_at": "2026-12-18T12:09:38+02:00",
+    "updated_at": "2026-12-18T12:09:38+02:00"
+}

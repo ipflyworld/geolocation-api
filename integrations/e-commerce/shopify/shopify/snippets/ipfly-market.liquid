@@ -1,0 +1,27 @@
+{% if request.page_type == 'index' and request.design_mode == false %}
+  <aside data-ipfly-market hidden>
+    <a href="#">Visit your regional store</a>
+    <button type="button">Stay here</button>
+  </aside>
+  <script>
+    (async () => {
+      const box = document.currentScript.previousElementSibling;
+      const automatic = false;
+      const key = 'ipfly-market-seen';
+      try {
+        if (sessionStorage.getItem(key)) return;
+        const response = await fetch('/apps/ipfly', {credentials:'same-origin',cache:'no-store',redirect:'error'});
+        if (!response.ok) return;
+        const {path} = await response.json();
+        if (typeof path !== 'string' || !/^\/(?!\/)[A-Za-z0-9_.\/~-]*$/.test(path)) return;
+        const target = new URL(path,location.origin);
+        if (target.origin !== location.origin || target.pathname.replace(/\/+$/,'') === location.pathname.replace(/\/+$/,'')) return;
+        sessionStorage.setItem(key,'1');
+        if (automatic) { location.replace(target.href); return; }
+        box.querySelector('a').href = target.href;
+        box.querySelector('button').addEventListener('click',() => {box.hidden=true;});
+        box.hidden = false;
+      } catch { /* Keep the current storefront available. */ }
+    })();
+  </script>
+{% endif %}
